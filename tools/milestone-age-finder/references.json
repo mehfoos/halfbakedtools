@@ -512,7 +512,7 @@
       "ownerCopy": [
         {
           "file": "bioeg_sehvermoegen-des-saeuglings.html",
-          "pending": true
+          "sha256": "59018e5c052fc4f00bb25f29b54c95134e40420afcbaae2bd66e664d7cfa1c00"
         }
       ]
     },
@@ -529,7 +529,7 @@
       "ownerCopy": [
         {
           "file": "unicef_milestones-2-months.html",
-          "pending": true
+          "sha256": "6c20b08c459be809f24ebacd86bfce3be796c87ab3a34bdf90a1c8a992d6fbba"
         }
       ]
     },
@@ -546,7 +546,7 @@
       "ownerCopy": [
         {
           "file": "unicef_milestones-4-months.html",
-          "pending": true
+          "sha256": "405de062425da03473b834064e6bba9b6932d3d88da8c10291b984911dc798d4"
         }
       ]
     },
@@ -563,7 +563,7 @@
       "ownerCopy": [
         {
           "file": "bioeg_hoerueberpruefung.html",
-          "pending": true
+          "sha256": "bda3e3f4e167949f811f65eefd72563f0edefec7831b27cfc1d083c30c711a19"
         }
       ]
     },
@@ -580,7 +580,7 @@
       "ownerCopy": [
         {
           "file": "bioeg_hoervermoegen.html",
-          "pending": true
+          "sha256": "26f1c2db2167e0ac9893231d4a558db20f4c2d69ff40817fc9b3b326e77eebc5"
         }
       ]
     },
@@ -2280,7 +2280,7 @@
       "ownerCopy": [
         {
           "file": "nhs_baby-height-and-weight.html",
-          "pending": true
+          "sha256": "42939809c92d08097da1b86233efb83e8f30571d399ca66db0df7acf1c299ec8"
         }
       ]
     },

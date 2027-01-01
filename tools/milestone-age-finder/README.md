@@ -12,8 +12,8 @@ child's height, weight, body mass index and head size in published growth refere
   live"): live.** M1: HSE's general line (losing a skill) on its birth-to-2 rows, CDC's line completed. M2: each band's box
   keeps the lines for younger ages in a closed list (`seekEarlier`). M3: corrected age in "Read first". M4: new area
   "Seeing and hearing" with two topics, 15 rows. G1: under 2 the page takes a date of birth only (`TYPED_FROM`), and
-  date of birth is the first choice. G2: a note for the first 3 weeks. Next: save the 6 new pages (`"pending": true` in
-  `references.json`) through the owner's Chrome. The 15 rows were checked by a separate reader: no wrong age, missed
+  date of birth is the first choice. G2: a note for the first 3 weeks. The 6 new
+  pages were saved on 1 Jan 2027. The 15 rows were checked by a separate reader: no wrong age, missed
   lines added (`VERIFICATION.md`). Left for the owner: UNICEF's seek-advice lines on eyes and sounds (6 Dec rule);
   cooing, reaching, hands to the mouth; Singapore's line on lost language skills; the report's smaller
   points (its link is in the project's notes).
