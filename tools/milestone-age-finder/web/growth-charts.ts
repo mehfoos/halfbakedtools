@@ -144,8 +144,11 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
 
 /** Why the lines have a small step inside a chart, or "" where they have none. */
 export function stepNote(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure): string {
-  if (chartPoints(d, id, sex, measure, win).length < 2) return "";
-  const r = REFS.find((x) => x.id === id)!;
+  const r = REFS.find((x) => x.id === id)!, w = WINDOWS.find((x) => x.id === win)!, parts = chartPoints(d, id, sex, measure, win).length;
+  // The United States changes at 2, where one chart ends and the next starts: no jump is drawn, so it is said in words.
+  const edge = r.whoUnder === w.from ? "starts" : r.whoUnder === w.to ? "ends" : "";
+  if (parts && edge && r.stepFor?.[measure]) return `The figures change at ${r.whoUnder! / 12} years, where this chart ${edge}. ${r.stepFor[measure]}`;
+  if (parts < 2) return "";
   if (id === "japan") return "To 6 years 5 months the lines are percentiles from a national survey of young children, by month. After that the school survey gives only an average.";
   if (id === "thailand") return "Under 5 years Thailand uses WHO's standards. Its own tables start at 6 years, so there is nothing to draw between.";
   if (r.stepFor?.[measure]) return `The lines jump at ${r.whoUnder! / 12} years. ${r.stepFor[measure]}${id === "uk" ? " The Royal College leaves the jump in its own charts on purpose, because smoothing it would mean making up figures." : ""}`;

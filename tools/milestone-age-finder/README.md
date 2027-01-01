@@ -6,8 +6,17 @@ when to speak to a professional. It collates what bodies have published and adds
 averaged or merged, and the milestone pages ask nothing about a child. The Height and weight page does: it places a
 child's height, weight, body mass index and head size in published growth references.
 
-## Status and next (31 Dec 2026)
+## Status and next (1 Jan 2027)
 
+- **Fixes from the review of 2 to 5 years (1 Jan 2027, owner: "proceed with this"): live.** M5: each band of 2 to 5 by age takes in the dated seek-advice lines of the birth to 2 rows (24 months in the
+  first band's box, the rest in a closed list; `byAge2`). M6: every dated reason on HSE's 3 to 5 years page is shown, two of
+  them (`LISTED_2_5`) without a milestone; lines from its book added to seven rows. M7: Singapore's 27 months for joining two
+  words, and its 24 month line; Methods corrected. G3: `stepFor` for the United States (2 years) and South Korea (3
+  years). Checked by a separate reader the same day: no wrong age; F1 to F16 applied, not re-checked
+  (`milestones/2-5-fixes-independent-check.md` in the owner's project files). Left for the owner: the report's smaller points (its link is in the project's
+  notes); HSE's book also prints its own ages on pp. 62, 63 and 69 to 72, of which only
+  stairs and catching are used; F17 (its line on wetting in the day from 5 years, p. 44); two reasons at 24 months on HSE's
+  1 to 2 years page (stairs while holding on, no interest in other people).
 - **Fixes from the review of birth to 2 (31 Dec 2026, owner chose "Fix all six", then "Second check first, then
   live"): live.** M1: HSE's general line (losing a skill) on its birth-to-2 rows, CDC's line completed. M2: each band's box
   keeps the lines for younger ages in a closed list (`seekEarlier`). M3: corrected age in "Read first". M4: new area

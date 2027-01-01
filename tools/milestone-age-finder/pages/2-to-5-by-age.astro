@@ -53,6 +53,8 @@ const SECTIONS = SECTIONS_2_5;
 
   <GeneralSeek rows={SECTIONS_2_5.flatMap((s) => s.rows)} />
 
+  <p class="sans small more-lines">The seek-advice box in each age band does not hold everything these bodies list. It holds the dated lines on the rows of these pages and of the <a href={`${base}tools/milestone-age-finder/`}>birth to 2 years page</a>, and the other dated reasons on HSE's page for 3 to 5 years. These bodies list more: HSE's page for 1 to 2 years <Fragment set:html={cite("hse-milestones-1-2y")} />, HSE's book <Fragment set:html={cite("hse-my-child-2-5")} />, Singapore's booklet <Fragment set:html={cite("hpb-health-booklet")} />, the American Academy of Pediatrics' pages <Fragment set:html={cite("aap-milestones-3-4y", "aap-milestones-4-5y")} /> and UNICEF's page for 2 years <Fragment set:html={cite("unicef-milestones-2y")} />.</p>
+
   {views.map((v) => (
     <section class="band" id={v.band.id}>
       <h2>{v.band.title}</h2>
@@ -60,10 +62,18 @@ const SECTIONS = SECTIONS_2_5;
       <p class="sans small span">{v.band.span}</p>
       {v.seek.length > 0 && (
         <div class="seekbox sans">
-          <p><b>Seek-advice ages in this band.</b> Bodies that give an age for one skill:</p>
+          <p><b>Seek-advice ages in this band.</b> Lines that a body ties to an age in this band:</p>
           <ul>
-            {v.seek.map(({ section, row }) => <li><b>{section.short}, {row.body}:</b> {row.seek}</li>)}
+            {v.seek.map((l) => <li><b>{l.names.join(", ")}, {l.body}:</b> {l.seek} <span class="cites" set:html={cite(...l.refs)} /></li>)}
           </ul>
+          {v.seekEarlier.length > 0 && (
+            <details class="earlier">
+              <summary>Lines for younger ages, if still not done ({v.seekEarlier.length})</summary>
+              <ul>
+                {v.seekEarlier.map((l) => <li><b>{l.names.join(", ")}, {l.body}:</b> {l.seek} <span class="cites" set:html={cite(...l.refs)} /></li>)}
+              </ul>
+            </details>
+          )}
         </div>
       )}
       {v.groups.map((g) => (
@@ -88,7 +98,7 @@ const SECTIONS = SECTIONS_2_5;
 
   <section class="band" id="no-single-age">
     <h2>No age on the scale</h2>
-    <p class="sans small span">These rows give no age that can be placed in a band, or give it past 5 years, so they are listed here and not above.</p>
+    <p class="sans small span">These rows give no age that can be placed in a band, or give it before 2 years or past 5 years, so they are listed here and not above.</p>
     <ol class="mrows">
       {none.map(({ section, row }) => <MRow r={row} milestone={section.title} span={SPAN_2_5} kinds={KINDS_2_5} />)}
     </ol>
@@ -124,6 +134,10 @@ const SECTIONS = SECTIONS_2_5;
   .seekbox { margin: 8px 0 4px; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--beige); font-size: 0.9rem; }
   .seekbox p { margin: 0 0 4px; }
   .seekbox ul { margin: 0; padding-left: 18px; }
+  .seekbox .cites { font-size: 0.8rem; }
+  .seekbox details.earlier { margin: 8px 0 2px; background: none; }
+  .seekbox details.earlier ul { padding: 8px 0 4px 18px; }
+  .more-lines { margin: 14px 0 0; color: var(--muted); }
   .mrows { list-style: none; padding: 0; margin: 0; }
   .foot { color: var(--muted); margin-top: 8px; }
   .about-line { margin-top: 20px; color: var(--muted); }

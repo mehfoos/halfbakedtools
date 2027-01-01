@@ -338,3 +338,27 @@ test("United Kingdom at 4: the changes the card describes are the ones in the ta
   for (const m of [35, 60]) assert.equal(nearStep("uk", "head", m), "");
   assert.equal(nearStep("who", "head", 48), "");
 });
+
+test("United States at 2 and South Korea at 3: the changes the card describes are the ones in the tables", () => {
+  const all = withWho(data), row = (id: RefId, s: Sex, k: Measure, y: number) => pickRow(all.refs[id][s][k], at(y))!;
+  const mid = (p: ReturnType<typeof row>) => middleLine(rowLines(p))!.value;
+  // Own median minus WHO's, and where a child on WHO's median and 3rd percentile falls in the country's own figures.
+  const check = (id: RefId, y: number, k: Measure, by: [number, number], to?: [number, number]) => (["boys", "girls"] as Sex[]).forEach((s, i) => {
+    const own = row(id, s, k, y), who = row("who", s, k, y);
+    assert.ok(!own.seg.whos, `${id} ${k}: its own figures from ${y}`);
+    near(mid(own) - mid(who), by[i], 0.055); // the text gives one decimal
+    if (to) assert.equal(Math.round(place(own, mid(who)).pct!), to[i], `${id} ${s} ${k}`);
+    if (k === "weight") assert.ok(place(own, rowLines(who).find((l) => l.name === "P3")!.value).pct! < 1, `${id} ${s}: 3rd to below the 1st`);
+  });
+  check("us", 2, "height", [-0.3, -0.3], [53, 54]);
+  check("us", 2, "weight", [0.6, 0.7], [33, 30]);
+  check("us", 2, "head", [0.5, 0.4], [37, 40]);
+  check("korea", 3, "height", [0.4, 0.4]);
+  check("korea", 3, "weight", [0.4, 0.3], [39, 40]);
+  check("korea", 3, "bmi", [0.3, 0.4], [37, 37]);
+  check("korea", 3, "head", [0.4, 0.3], [41, 41]);
+  for (const m of [12, 23, 24, 35]) assert.match(nearStep("us", "weight", m), /0\.6 kg higher for boys/);
+  for (const m of [11, 36]) assert.equal(nearStep("us", "weight", m), "");
+  assert.equal(nearStep("us", "bmi", 24), ""); // the US figures for body mass index start at 2
+  assert.match(nearStep("korea", "bmi", 35), /South Korea/);
+});

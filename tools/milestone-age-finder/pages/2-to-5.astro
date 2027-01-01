@@ -10,7 +10,7 @@ import Scale from "../components/Scale.astro";
 import GeneralSeek from "../components/GeneralSeek.astro";
 import Folds from "../components/Folds.astro";
 import type { Area } from "../web/milestones.ts";
-import { SECTIONS_2_5, KINDS_2_5, AREAS_2_5, SPAN_2_5 } from "../web/older.ts";
+import { SECTIONS_2_5, KINDS_2_5, AREAS_2_5, SPAN_2_5, LISTED_2_5 } from "../web/older.ts";
 const areas = Object.keys(AREAS_2_5) as Area[];
 const inArea = (a: Area) => SECTIONS_2_5.filter((s) => s.area === a);
 const { cite } = referencesFor(references);
@@ -57,7 +57,7 @@ const byAge = `${home}2-to-5-by-age/`;
     </ul>
   </details>
 
-  <GeneralSeek rows={SECTIONS_2_5.flatMap((s) => s.rows)} />
+  <GeneralSeek rows={SECTIONS_2_5.flatMap((s) => s.rows)} listed={LISTED_2_5} />
 
   {areas.map((a) => (<Fragment>
   <h2 class="area-h" id={`area-${a}`}>{AREAS_2_5[a].title}</h2>

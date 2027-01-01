@@ -9,22 +9,13 @@ import GeneralSeek from "../components/GeneralSeek.astro";
 import Folds from "../components/Folds.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { KINDS, SECTIONS, byAge, undated } from "../web/milestones.ts";
+import { KINDS, SECTIONS, byAge, mergeSeek as merged, undated } from "../web/milestones.ts";
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
 const methods = `${base}tools/milestone-age-finder/methods/`;
 const home = `${base}tools/milestone-age-finder/by-milestone/`;
 const views = byAge();
 const none = undated();
-/** A line a body gives for several milestones at once (Singapore's) is listed once, with their names. */
-const merged = (list: (typeof views)[number]["seekEarlier"]) => {
-  const out = new Map<string, { names: string[]; body: string; seek: string }>();
-  for (const { section, row } of list) {
-    const key = `${row.body}|${row.seek}`, l = out.get(key);
-    if (l) l.names.push(section.short); else out.set(key, { names: [section.short], body: row.body, seek: row.seek! });
-  }
-  return [...out.values()];
-};
 ---
 <ToolLayout slug="milestone-age-finder" page="index">
   <div class="ms-page">
@@ -102,8 +93,8 @@ const merged = (list: (typeof views)[number]["seekEarlier"]) => {
   ))}
 
   <section class="band" id="no-single-age">
-    <h2>No single age</h2>
-    <p class="sans small span">These rows give no age that can be placed in a band, so they are listed here and not above.</p>
+    <h2>No age on the scale</h2>
+    <p class="sans small span">These rows give no age that can be placed in a band, or give it past 2 years, so they are listed here and not above.</p>
     <ol class="mrows">
       {none.map(({ section, row }) => <MRow r={row} milestone={section.title} />)}
     </ol>

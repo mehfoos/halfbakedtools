@@ -3,19 +3,27 @@
 // page instead of on every row. Lines about one skill stay on that skill's rows.
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { generalLines, type Row } from "../web/milestones.ts";
-interface Props { rows: Row[] }
-const lines = generalLines(Astro.props.rows);
+import { generalLines, type Row, type SeekLine } from "../web/milestones.ts";
+/** `listed`: a body's dated lines about things that are not a milestone on the page. */
+interface Props { rows: Row[]; listed?: SeekLine[] }
+const { rows, listed = [] } = Astro.props;
+const lines = generalLines(rows);
 const { cite } = referencesFor(references);
 ---
 {lines.length > 0 && (
   <details class="seekgen sans" id="seek-general">
-    <summary>When to seek advice at any age, such as when a child loses a skill</summary>
+    <summary>{listed.length ? "When to seek advice, such as when a child loses a skill or cannot communicate their needs" : "When to seek advice at any age, such as when a child loses a skill"}</summary>
     <div class="details-body">
     <p>These bodies give one line for every item on a list or table, not an age for each skill. Lines about one skill are shown on that skill's rows.</p>
     <ul>
       {lines.map((l) => <li><b>{l.body}</b> <span class="cites" set:html={cite(...l.refs)} />: {l.text}</li>)}
     </ul>
+    {listed.length > 0 && (<Fragment>
+      <p class="listed">Lines with an age, about things that are not a milestone on this page:</p>
+      <ul>
+        {listed.map((l) => <li><b>{l.names.join(", ")}, {l.body}</b> <span class="cites" set:html={cite(...l.refs)} />: {l.seek}</li>)}
+      </ul>
+    </Fragment>)}
     </div>
   </details>
 )}
@@ -25,6 +33,7 @@ const { cite } = referencesFor(references);
   .seekgen > summary { background: var(--warn-soft); color: var(--text); }
   .seekgen[open] > summary { background: var(--warn); color: #fff; }
   .seekgen p { margin: 0 0 8px; font-size: 0.95rem; }
+  .seekgen .listed { margin-top: 10px; }
   .seekgen ul { margin: 0; padding-left: 18px; }
   .seekgen li { margin: 0 0 8px; font-size: 0.95rem; }
   .cites { font-size: 0.8rem; }

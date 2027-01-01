@@ -31,7 +31,12 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
     who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities, after leaving out those heavy for their height. Under 5 the Academy recommends WHO's standards. Indian growth standards from birth to 18 are being prepared by the Indian Council of Medical Research; none is published yet.", cite: ["iap-growth-5-18", "who-growth-0-5", "icmr-unnati-2026"],
     step: "At 5 the Academy's median is 1.1 cm and 1.2 kg lower than WHO's for boys, and 1.9 cm and 1.8 kg lower for girls. The Academy's own chart from birth to 18, which joins the two, also shows a small step there." },
   { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: WHO's standards under 2, its own charts from 2 to 20 years. Body mass index: 2 to 20 years. Head size: WHO's under 2, its own chart from 2 to under 3", whoUnder: 24, whoFor: ["height", "weight", "head"],
-    who: "From 2: for most children, national surveys from 1963 to 1980. Under 2 CDC recommends WHO's standards.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2", "who-growth-0-5"] },
+    who: "From 2: for most children, national surveys from 1963 to 1980. Under 2 CDC recommends WHO's standards.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2", "who-growth-0-5"],
+    stepFor: {
+      height: "At 2 the United States changes from WHO's figures to CDC's own, whose median height is 0.3 cm lower. A child at the 50th percentile just before 2 is at about the 53rd (boys) or 54th (girls) just after, without any change in the child. A tall child's percentile can go down a little instead.",
+      weight: "At 2 the United States changes from WHO's figures to CDC's own, whose median weight is 0.6 kg higher for boys and 0.7 kg higher for girls. A child at the 50th percentile just before 2 is at about the 33rd (boys) or 30th (girls) just after, and one at the 3rd is below the 1st, without any change in the child.",
+      head: "At 2 the United States changes from WHO's figures to CDC's own, whose median head size is 0.5 cm larger for boys and 0.4 cm larger for girls. A child at the 50th percentile just before 2 is at about the 37th (boys) or 40th (girls) just after, without any change in the child.",
+    } },
   { id: "japan", name: "Japan", short: "Japan", source: "Children and Families Agency's survey; from 6 years 6 months, Ministry of Education (MEXT)", ages: "Height and weight: birth to 6 years 5 months, then averages only to 17 years. Head size: birth to 3 years",
     who: "To 6 years 5 months: a national survey in 2023 of 6,892 young children, and 4,302 more in a hospital survey used for the first weeks. After that: children in schools, 2024 school year.", cite: ["cfa-infant-growth-2023", "mhlw-infant-curves-2025", "mext-school-health-2024"] },
   { id: "thailand", name: "Thailand", short: "Thailand", source: "Department of Health, Ministry of Public Health", ages: "Height and weight: WHO's standards under 5, its own tables from 6 to 19 years. No body mass index", whoUnder: 60, whoFor: ["height", "weight"],
@@ -45,7 +50,13 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
       head: "At 4 the UK changes from WHO's figures to its own, whose median head size is 2.0 cm larger for boys and 1.8 cm larger for girls. A child at the 50th percentile just before 4 is at about the 9th (boys) or 7th (girls) just after, without any change in the child.",
     } },
   { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height, weight and body mass index: WHO's standards under 3 (body mass index from 2), its own charts from 3 to 18 years. Head size: WHO's under 3, its own to 6 years", whoUnder: 36, whoFor: ["height", "weight", "head"],
-    who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards. New charts are due at the end of December 2027.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5", "kdca-charts-2027"] },
+    who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards. New charts are due at the end of December 2027.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5", "kdca-charts-2027"],
+    stepFor: {
+      height: "At 3 South Korea changes from WHO's figures to its own, whose median height is 0.4 cm higher. A child's percentile goes down a little there without any change in the child.",
+      weight: "At 3 South Korea changes from WHO's figures to its own, whose median weight is 0.4 kg higher for boys and 0.3 kg higher for girls. A child at the 50th percentile just before 3 is at about the 39th (boys) or 40th (girls) just after, and one at the 3rd is below the 1st, without any change in the child.",
+      bmi: "At 3 South Korea changes from WHO's figures to its own, whose median body mass index is 0.3 higher for boys and 0.4 higher for girls. A child at the 50th percentile just before 3 is at about the 37th just after, without any change in the child.",
+      head: "At 3 South Korea changes from WHO's figures to its own, whose median head size is 0.4 cm larger for boys and 0.3 cm larger for girls. A child at the 50th percentile just before 3 is at about the 41st just after, without any change in the child.",
+    } },
 ];
 
 /** WHO's daily table without its first days. */
