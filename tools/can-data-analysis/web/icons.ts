@@ -6,6 +6,7 @@
 const P: Record<string, string> = {
   zoomIn: `<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5M10.5 7.5v6M7.5 10.5h6"/>`,
   zoomOut: `<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5M7.5 10.5h6"/>`,
+  find: `<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/>`,
   fitAll: `<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>`,
   fitY: `<path d="M5 4h14M5 20h14M12 7.5v9M9 10l3-3 3 3M9 14l3 3 3-3"/>`,
   pan: `<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>`,

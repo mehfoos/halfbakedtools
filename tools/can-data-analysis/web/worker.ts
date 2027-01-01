@@ -92,6 +92,8 @@ export type ToWorker =
   | { type: "dbConfig"; assign: Record<string, string[]>; choices: Choices; modes: Record<string, MatchMode>; dbModes: Record<string, Record<string, MatchMode>> }
   | { type: "decode"; qid: number; r: number }
   | { type: "layout"; qid: number; r: number }
+  /** "Start every file at zero": from now on, several files are placed by their own time zeros, not their start times. */
+  | { type: "ownZero"; on: boolean }
   /** Plots, Convert and Diagnostics place every open file on one time line; `offsets`: seconds typed per file id. */
   | { type: "catalogue"; qid: number; offsets: Record<number, number> }
   | { type: "series"; qid: number; refs: SigRef[]; offsets: Record<number, number> }
@@ -163,6 +165,8 @@ export interface Timeline {
   zeroMs: number | null;
   utc: boolean;
   byStart: boolean;
+  /** Each file counts from its own time zero because the visitor chose it. */
+  ownZero: boolean;
   files: { fileId: number; name: string; shift: number }[];
 }
 
@@ -821,13 +825,16 @@ function layoutFrame(s: FrameStore, fileId: number, i: number): LayoutOut {
 
 // ---------------------------------------------------------------- requests
 
+/** "Start every file at zero" is on (the page says so before it asks for anything again). */
+let ownZero = false;
+
 /** `offsets`: seconds the user typed per file id; they apply only when more than one file is in the view. */
 function setView(qid: number, fileIds: number[], filter: FilterSpec, offsets: Record<number, number>, j1939: { all: boolean; chans: string[] }, hideTp: boolean): void {
   const t0 = Date.now();
   const open = fileIds.map((id) => files.get(id)).filter((f): f is OpenFile => !!f);
   const starts = open.map((f) => f.store.fileInfo?.start?.ms ?? null);
   const offNs = open.map((f) => (open.length > 1 && Number.isFinite(offsets[f.fileId]) ? Math.round(offsets[f.fileId] * 1e9) : 0));
-  const { shifts, byStart } = mergeShifts(starts, offNs);
+  const { shifts, byStart } = mergeShifts(starts, offNs, ownZero);
   const vf: ViewFile[] = open.map((f, k) => ({ store: f.store, shift: open.length > 1 ? shifts[k] : 0 }));
   let view = new View(0, null, null);
   let error: string | undefined;
@@ -1130,13 +1137,13 @@ function timeline(offsets: Record<number, number>, only?: number[]): { list: Ope
   const list = [...files.values()].filter((f) => f.store.count > 0 || f.store.events.length > 0).filter((f) => !only || only.includes(f.fileId));
   const starts = list.map((f) => f.store.fileInfo?.start?.ms ?? null);
   const off = list.map((f) => (list.length > 1 && Number.isFinite(offsets[f.fileId]) ? Math.round(offsets[f.fileId] * 1e9) : 0));
-  const { shifts, byStart } = mergeShifts(starts, off);
+  const { shifts, byStart } = mergeShifts(starts, off, ownZero);
   let zeroMs: number | null = null, utc = false;
   if (list.length === 1) { zeroMs = starts[0]; utc = list[0].store.fileInfo?.start?.utc ?? false; }
   else if (list.length > 1 && byStart) { zeroMs = Math.min(...(starts as number[])); utc = list.every((f) => f.store.fileInfo?.start?.utc); }
   // With offsets and no common start, 0 ns is each file's own zero: no single calendar time.
   if (list.length > 1 && !byStart) zeroMs = null;
-  return { list, shifts, tl: { zeroMs, utc, byStart: list.length > 1 && byStart, files: list.map((f, k) => ({ fileId: f.fileId, name: f.file.name, shift: shifts[k] })) } };
+  return { list, shifts, tl: { zeroMs, utc, byStart: list.length > 1 && byStart, ownZero: list.length > 1 && ownZero, files: list.map((f, k) => ({ fileId: f.fileId, name: f.file.name, shift: shifts[k] })) } };
 }
 
 function signalFiles(list: OpenFile[], shifts: number[]): SignalFile[] {
@@ -1289,7 +1296,7 @@ async function runConvert(m: Extract<ToWorker, { type: "convert" }>): Promise<vo
     if (!list.length) throw new Error("No open file with frames was chosen.");
     if (list.some((f) => f.status === "reading")) throw new Error(STILL_READING);
     const info = WRITERS[m.spec.format];
-    const { start, zero } = outputStart(list.map((f) => ({ name: f.file.name, info: f.store.fileInfo })), tl.byStart);
+    const { start, zero } = outputStart(list.map((f) => ({ name: f.file.name, info: f.store.fileInfo })), tl.byStart, tl.ownZero);
     const sink = new BlobSink("application/octet-stream");
     let head: Uint8Array | undefined;
     let last = Date.now(), told = 0;
@@ -1335,10 +1342,10 @@ async function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record
   if (!series.length) throw new Error("None of the chosen signals has a sample.");
   let time: TimeSpec;
   if (spec.time === "datetime") {
-    if (tl.zeroMs === null) throw new Error("Date and time cannot be written: the open files give no common start time. Choose seconds from the start.");
+    if (tl.zeroMs === null) throw new Error(`Date and time cannot be written: ${tl.ownZero ? "every file is set to start at zero" : "the open files give no common start time"}. Choose seconds from the start.`);
     time = { kind: "datetime", zero: { ms: tl.zeroMs, utc: tl.utc } };
   } else {
-    time = { kind: "seconds", originNs: 0, originText: tl.files.length > 1 ? (tl.byStart ? "the earliest start time of the open files" : "each file's own time zero (no common start time)") : "the start of the recording (the file's time zero)" };
+    time = { kind: "seconds", originNs: 0, originText: tl.files.length > 1 ? (tl.byStart ? "the earliest start time of the open files" : tl.ownZero ? "each file's own time zero (\"Start every file at zero\" was chosen)" : "each file's own time zero (no common start time)") : "the start of the recording (the file's time zero)" };
   }
   let tables: ExportTable[];
   if (spec.layout === "own") tables = ownTables(groupByMessage(series).map((g) => ({ ...g, frames: g.series.map((x) => frameOf.get(x)) })));
@@ -1524,6 +1531,9 @@ function handle(m: ToWorker): void {
       budget.limit = m.bytes;
       budget.makeRoom(0);
       for (const f of files.values()) send(f);
+      break;
+    case "ownZero":
+      ownZero = m.on;
       break;
     case "view":
       setView(m.qid, m.fileIds, m.filter, m.offsets, m.j1939 ?? { all: false, chans: [] }, !!m.hideTp);

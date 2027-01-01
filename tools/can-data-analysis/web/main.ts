@@ -385,6 +385,19 @@ const align = initAlign({
     viewsChanged();
   },
   redraw: () => showDetail(),
+  zeroChanged: (byHand) => {
+    send({ type: "ownZero", on: align.ownZero() });
+    if (!byHand) { filesChanged(true); viewsChanged(); return; }
+    // Times named on the old line mean other moments on the new one.
+    const lost: string[] = [];
+    if (plots.timesChanged()) lost.push("the plots' zoom and cursors");
+    if (convert.clearTimes()) lost.push("Convert's time range");
+    sel = -1; pos = -1; followEnd = true; fixedSelKey = -1;
+    if (filter.from !== null || filter.to !== null) { lost.push("the trace's time filter"); setFilter({ ...filter, from: null, to: null }); }
+    filesChanged(true);
+    viewsChanged();
+    if (lost.length) toast(`Cleared, because the times changed: ${lost.join(", ")}.`);
+  },
 });
 
 function updateChannelFilter(): void {
@@ -471,6 +484,11 @@ function monoCh(): number {
   return w > 0 ? w : 7.7;
 }
 
+/** Columns shown now; a row with fewer cells than this has one that spans the rest. */
+let colCount = 1;
+/** aria-colspan for a cell that runs from column `from` (counted from 0) to the last one. */
+const spanFrom = (from: number) => ` aria-colspan="${Math.max(1, colCount - from)}"`;
+
 function setGridClasses(): void {
   grid.className = `grid ${mode}${slots.length > 1 ? " merged" : ""}${timeMode === "abs" ? " abs" : ""}${jCols ? " j1939" : ""}`;
   const merged = slots.length > 1;
@@ -508,6 +526,8 @@ function setGridClasses(): void {
   $("legend").hidden = mode !== "fixed";
   $("posSlider").hidden = mode !== "fixed";
   $("posBar").hidden = mode !== "fixed";
+  colCount = shown.length;
+  grid.setAttribute("aria-colcount", String(colCount));
   updateJ1939Bar();
 }
 
@@ -566,14 +586,14 @@ function buildFixedItems(): void {
 function updateTzNote(): void {
   const known = slots.filter((s) => s.startMs !== null);
   const mixed = slots.length > 1 && known.some((s) => s.utc) && known.some((s) => !s.utc);
-  $("tzNote").hidden = !mixed;
+  $("tzNote").hidden = !mixed || !byStart;
 }
 
 function setCount(): void {
   updateTzNote();
   grid.setAttribute("aria-rowcount", String(listCount() + 1));
   const merged = slots.length > 1;
-  const mergeNote = merged ? (byStart ? " Files are lined up by the start time each file states." : " Not every file states a start time, so each file's own time zero is used; times between files may not line up.") + (slots.some((s) => s.offsetNs !== 0) ? " The time offsets you set are added." : "") : "";
+  const mergeNote = merged ? (byStart ? " Files are lined up by the start time each file states." : align.ownZero() && slots.every((s) => s.startMs !== null) ? " Every file starts at zero, as you chose." : " Not every file states a start time, so each file's own time zero is used; times between files may not line up.") + (slots.some((s) => s.offsetNs !== 0) ? " The time offsets you set are added." : "") : "";
   const filtered = filterActive() ? " after filters" : "";
   $("countLine").textContent = mode === "chrono"
     ? `${nf(viewN)} rows${filtered}.${mergeNote}`
@@ -668,7 +688,7 @@ const fileName = (slot: number) => esc(fileUis.get(slots[slot]?.fileId)?.file.na
 const fileCell = (slot: number) => cell("c-f", fileName(slot), fileName(slot));
 const dirWord = (d: Dir | null) => (d === "rx" ? "Rx" : d === "tx" ? "Tx" : "NA");
 const typeWord = (t: FrameType | null) => (t ? TYPE_WORD[t] : "");
-const cell = (c: string, html: string, title?: string) => `<span role="gridcell" class="${c}"${title ? ` title="${title}"` : ""}>${html}</span>`;
+const cell = (c: string, html: string, title?: string, more = "") => `<span role="gridcell" class="${c}"${more}${title ? ` title="${title}"` : ""}>${html}</span>`;
 
 function discHtml(r: number, open: boolean, what: string): string {
   return cell("c-x", `<button type="button" class="disc" data-disc="${r}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} the signals of ${what}">${open ? "▾" : "▸"}</button>`);
@@ -682,13 +702,13 @@ function msgHtml(msg: string | null, clash: boolean, jn: string | null = null): 
 }
 
 function chronoRowHtml(r: number, row: RowOut | undefined): string {
-  if (!row) return cell("c-x", "") + cell("c-t", "…") ;
+  if (!row) return cell("c-x", "") + cell("c-t", "…", undefined, spanFrom(1));
   const merged = slots.length > 1;
   const x = row.ev ? cell("c-x", "") : discHtml(r, expanded.has(r), `row ${nf(r + 1)}`);
   const t = cell("c-t", timeText(row.t, row.ft, row.dt, row.slot, true));
   const f = merged ? fileCell(row.slot) : "";
   const ch = cell("c-ch num", row.ch === null ? "NA" : String(row.ch));
-  if (row.ev) return x + t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
+  if (row.ev) return x + t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text), spanFrom(merged ? 4 : 3));
   if (row.ss && row.sess) {
     const sum = sessSummary(row.sess);
     return x + t + f + ch + cell("c-id", `<span class="muted">none</span>`, "A transport session has no identifier of its own; its frames are listed when the row is expanded") + (jCols ? jCellsSession(row.sess) : "") +
@@ -718,14 +738,17 @@ function fixedRowHtml(x: FixedRow, i: number): string {
     cell("c-dlc num", x.dlc < 0 ? "NA" : String(x.dlc)) + cell("c-data", x.type === "remote" ? `<span class="muted">no data (remote)</span>` : dataHtml(x.data, x.changed));
 }
 
-/** A sub-row cell spanning the whole sub-row. */
-function subAll(html: string): string { return `<span role="gridcell" class="s-all">${html}</span>`; }
+/**
+ * Part of a sub-row that fills it. A sub-row is one cell over all the trace's columns (draw), because its parts
+ * (signal, raw value, unit) are not values of those columns; so none of its parts has a cell role of its own.
+ */
+function subAll(html: string): string { return `<span class="s-all">${html}</span>`; }
 
 /** A physical value cell: 15 significant digits; the full value in the tooltip when it has more. */
 function physCell(v: number | null): string {
   const shown = fmtPhys(v);
   const full = fmtPhysFull(v);
-  return `<span role="gridcell" class="num"${full !== shown ? ` title="Full value: ${esc(full)}"` : ""}>${esc(shown)}</span>`;
+  return `<span class="num"${full !== shown ? ` title="Full value: ${esc(full)}"` : ""}>${esc(shown)}</span>`;
 }
 
 /** Sub-rows of an expanded frame or transport session: J1939 meaning, then one line per decoded signal. */
@@ -754,16 +777,16 @@ function signalLines(d: DecodeOut): string[] {
   const out: string[] = [];
   const total = d.parts.reduce((n, p) => n + p.signals.length, 0);
   if (!total) return [subAll(`${esc(d.label ?? "")}: no signal of this message is present in this frame.`)];
-  const header = `<span role="columnheader" class="s-h">Signal</span><span role="columnheader" class="s-h num">Raw</span><span role="columnheader" class="s-h num">Physical</span><span role="columnheader" class="s-h">Unit</span><span role="columnheader" class="s-h">Value text</span><span role="columnheader" class="s-h">Note</span>`;
+  const header = `<span class="s-h">Signal</span><span class="s-h num">Raw</span><span class="s-h num">Physical</span><span class="s-h">Unit</span><span class="s-h">Value text</span><span class="s-h">Note</span>`;
   for (const p of d.parts) {
     if (d.parts.length > 1) out.push(subAll(`<span class="s-part">${esc(p.msgLongName ?? p.msgName)} from ${esc(p.dbName)}, line ${nf(p.line)}</span>`));
     if (d.parts.length > 1 || p === d.parts[0]) out.push(header);
     for (const v of p.signals) {
       const shown = v.longName ?? v.name;
       const title = `${v.longName ? `Name in the file: ${v.name}. ` : ""}Defined on line ${v.line}.`;
-      out.push(`<span role="gridcell" class="s-name" title="${esc(title)}">${esc(shown)}</span><span role="gridcell" class="num">${v.raw === "" ? "NA" : esc(v.raw)}</span>` +
-        `${physCell(v.phys)}<span role="gridcell">${esc(v.unit)}</span><span role="gridcell">${esc(v.text ?? "")}</span>` +
-        `<span role="gridcell" class="s-note" title="${esc(v.note ?? "")}">${esc(v.note ?? "")}</span>`);
+      out.push(`<span class="s-name" title="${esc(title)}">${esc(shown)}</span><span class="num">${v.raw === "" ? "NA" : esc(v.raw)}</span>` +
+        `${physCell(v.phys)}<span>${esc(v.unit)}</span><span>${esc(v.text ?? "")}</span>` +
+        `<span class="s-note" title="${esc(v.note ?? "")}">${esc(v.note ?? "")}</span>`);
     }
   }
   return out;
@@ -795,7 +818,7 @@ function draw(): void {
       el.id = `row-${r}-s${sub}`;
       el.removeAttribute("aria-selected");
       el.className = "grow sub";
-      el.innerHTML = (mode === "chrono" ? expanded.get(r) : fixedLines.get(r))?.[sub] ?? "";
+      el.innerHTML = `<div role="gridcell" class="subcell"${spanFrom(0)}>${(mode === "chrono" ? expanded.get(r) : fixedLines.get(r))?.[sub] ?? ""}</div>`;
       continue;
     }
     el.id = `row-${r}`;
@@ -812,9 +835,9 @@ function draw(): void {
     }
   }
   if (focusDisc !== undefined) (rowsEl.querySelector(`button[data-disc="${focusDisc}"]`) as HTMLElement | null)?.focus({ preventScroll: true });
-  if (selected >= 0 && rowsEl.querySelector(`#row-${selected}`)) gbody.setAttribute("aria-activedescendant", `row-${selected}`);
-  else gbody.removeAttribute("aria-activedescendant");
-  if (!g.n) rowsEl.innerHTML = `<div class="empty">${mode === "fixed" && viewN ? "No frames up to this position." : "No rows match the filters."}</div>`;
+  if (selected >= 0 && rowsEl.querySelector(`#row-${selected}`)) grid.setAttribute("aria-activedescendant", `row-${selected}`);
+  else grid.removeAttribute("aria-activedescendant");
+  if (!g.n) rowsEl.innerHTML = `<div role="row" class="empty"><span role="gridcell"${spanFrom(0)}>${mode === "fixed" && viewN ? "No frames up to this position." : "No rows match the filters."}</span></div>`;
   for (const r of missing) {
     const b = Math.floor(r / BLOCK);
     if (pending.has(b)) continue;
@@ -1122,7 +1145,7 @@ function showInTrace(t: number): void {
   }
   gotoCtx = { kind: "time", text: `${fmtSeconds(tv)} s (the time chosen)` };
   send({ type: "goto", qid, t: tv });
-  gbody.focus({ preventScroll: true });
+  grid.focus({ preventScroll: true });
 }
 
 /** The selected row's time on the line the open files share (ns), or null. */
@@ -1252,6 +1275,7 @@ function viewClock(): { ms: number; utc: boolean } | { why: string } {
   if (!slots.length) return { why: "no rows" };
   if (slots.length === 1) return slots[0].startMs !== null ? { ms: slots[0].startMs, utc: slots[0].utc } : { why: "the log gives no date and time" };
   if (byStart) return { ms: Math.min(...slots.map((s) => s.startMs as number)), utc: slots.every((s) => s.utc) };
+  if (slots.every((s) => s.startMs !== null)) return { why: "every file is set to start at zero, so the merged view has no single clock" };
   return { why: "not every file gives a start time, so the merged view has no single clock" };
 }
 
@@ -1326,6 +1350,7 @@ function getSetup(map: RefMap, dbIds: number[]): SetupState {
   const logs = [...fileUis.values()];
   return {
     budget: ($("budget") as HTMLInputElement).value,
+    ownZero: align.ownZero(),
     open: { files: isOpen("filesPanel"), databases: isOpen("dbPanel"), channels: detailsEl("channels").open, memory: detailsEl("memory").open },
     foldedFiles: logs.filter((u) => u.el.classList.contains("collapsed")).map((u) => map.fileOut(u.id)).filter((k): k is number => k !== null),
     foldedDbs: dbIds.flatMap((id, k) => (dbViews.get(id)?.el.classList.contains("collapsed") ? [k] : [])),
@@ -1337,6 +1362,7 @@ function getSetup(map: RefMap, dbIds: number[]): SetupState {
 function setSetupEarly(s: SetupState): void {
   const b = $("budget") as HTMLInputElement;
   if (b.value !== s.budget) { b.value = s.budget; b.dispatchEvent(new Event("change")); }
+  align.setZero(s.ownZero, false);
   setExpanded(toggleOf("filesPanel"), s.open.files);
   setExpanded(toggleOf("dbPanel"), s.open.databases);
   detailsEl("channels").open = s.open.channels;
@@ -1471,7 +1497,7 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
         if (followEnd || pos < 0 || pos >= viewN) pos = viewN - 1;
         ($("pos") as HTMLInputElement).value = String(pos);
         fixedBusy = false;
-        if (viewN) requestFixed(); else { fixedRows = []; setCount(); }
+        if (viewN) requestFixed(); else { fixedRows = []; buildFixedItems(); setCount(); }
       }
       if (wantGoto !== null) { const t = wantGoto; wantGoto = null; showInTrace(t); rowsIntoWindow(); }
       break;
@@ -1688,11 +1714,22 @@ document.addEventListener("keydown", (e) => {
   const a = document.activeElement;
   if (a && a !== document.body && !$("tracePanel").contains(a)) return;
   e.preventDefault();
-  if (!($("findText") as HTMLInputElement).value.trim()) { $("findText").focus(); findStatus("Type what to find, then press Enter."); return; }
+  if (!($("findText") as HTMLInputElement).value.trim()) { openFindBar(true); $("findText").focus(); findStatus("Type what to find, then press Enter."); return; }
   runFind(e.shiftKey ? -1 : 1);
 });
 initCollapse([$("filesPanel"), $("dbPanel"), $("projPanel")]);
 initTips();
+// On a phone, Find, the step buttons and Go to are behind one button, so that the rows start near the top (style.css).
+function openFindBar(on: boolean): void {
+  $("tracePanel").classList.toggle("find-open", on);
+  $("findToggle").setAttribute("aria-expanded", String(on));
+}
+$("findToggle").addEventListener("click", () => {
+  const on = $("findToggle").getAttribute("aria-expanded") !== "true";
+  openFindBar(on);
+  // A bar that closes does not leave an old answer standing under nothing.
+  if (!on && !searchJob) { findStatus(""); gotoMsg(""); }
+});
 // "/" goes to the Find box while the trace has the focus (or nothing has), as in many viewers; Ctrl+F stays the
 // browser's own find.
 document.addEventListener("keydown", (e) => {
@@ -1700,6 +1737,7 @@ document.addEventListener("keydown", (e) => {
   const a = document.activeElement as HTMLElement | null;
   if (a && a !== document.body && (!$("tracePanel").contains(a) || a.matches("input, select, textarea, [contenteditable]"))) return;
   e.preventDefault();
+  openFindBar(true);
   const f = $("findText") as HTMLInputElement;
   f.focus();
   f.select();
@@ -1717,7 +1755,7 @@ rowsEl.addEventListener("click", (e) => {
   if (disc) { const r = Number(disc.dataset.disc); select(r); toggleExpand(r); return; }
   if (t.closest("button[data-clash]")) { dbPanel.openDialog(); return; }
   const el = t.closest(".grow") as HTMLElement | null;
-  if (el?.dataset.r) { select(Number(el.dataset.r)); gbody.focus({ preventScroll: true }); }
+  if (el?.dataset.r) { select(Number(el.dataset.r)); grid.focus({ preventScroll: true }); }
 });
 $("detail").addEventListener("click", (e) => {
   const b = (e.target as HTMLElement).closest("button[data-details]") as HTMLElement | null;
@@ -1731,7 +1769,7 @@ $("layoutBox").addEventListener("click", (e) => {
   if (t.id === "layoutClose") { layoutOpen = false; layoutWant = -1; $("layoutBox").hidden = true; return; }
   if (t.closest("button[data-clash]")) dbPanel.openDialog();
 });
-gbody.addEventListener("keydown", (e) => {
+grid.addEventListener("keydown", (e) => {
   if ((e.target as HTMLElement).tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;  // the button's own click
   const cur = mode === "chrono" ? sel : fixedSel;
   const page = Math.max(1, Math.floor(geom().visN) - 1);

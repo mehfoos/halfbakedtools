@@ -10,7 +10,7 @@ export interface SigEntry { ref: SigRef; rk: string; msg: CatMessage; sig: CatSi
 
 let cat: Catalogue = { messages: [], waiting: 0 };
 let entries: SigEntry[] = [];
-let tl: Timeline = { zeroMs: null, utc: false, byStart: false, files: [] };
+let tl: Timeline = { zeroMs: null, utc: false, byStart: false, ownZero: false, files: [] };
 const listeners: (() => void)[] = [];
 
 export function onCatalogue(fn: () => void): void { listeners.push(fn); }

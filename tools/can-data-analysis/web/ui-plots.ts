@@ -56,6 +56,8 @@ export interface PlotsUi {
   add(list: SigEntry[]): void;
   /** Shows this time range (ns on the plots' time line); false when nothing is plotted yet. */
   showRange(t0: number, t1: number): boolean;
+  /** The time line was laid out anew: the zoom and the cursors, which name times on the old one, are dropped. */
+  timesChanged(): boolean;
   /** The trace's selected row (its file and time in the file's own count, ns), marked T on the plots; null: none. */
   setTraceMark(m: { fileId: number; ft: number } | null): void;
   /** Everything set in the tab, for the configuration file (config.ts). */
@@ -336,7 +338,7 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     const sel = $("plotTime") as HTMLSelectElement;
     const abs = sel.querySelector('option[value="abs"]') as HTMLOptionElement;
     abs.disabled = tl.zeroMs === null;
-    abs.textContent = tl.zeroMs === null ? "Clock as recorded (no start time in the files)" : "Clock as recorded";
+    abs.textContent = tl.zeroMs === null ? tl.ownZero ? "Clock as recorded (not while every file starts at zero)" : "Clock as recorded (no start time in the files)" : "Clock as recorded";
     if (sel.value === "abs" && tl.zeroMs !== null) return { kind: "absolute", startMs: tl.zeroMs };
     if (sel.value === "abs") sel.value = "rel";
     return { kind: "relative" };
@@ -791,7 +793,7 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     $("xyBar").hidden = kind !== "xy";
     const time = $("plotTime") as HTMLSelectElement;
     time.value = s.time;
-    if (s.time === "abs" && timelineOf().zeroMs === null) report("Plots: \"Clock as recorded\" is not available (the open files give no start time); seconds from the start are shown.");
+    if (s.time === "abs" && timelineOf().zeroMs === null) report("Plots: \"Clock as recorded\" is not available (the open files give no common start time); seconds from the start are shown.");
     setRadio("plotDrag", s.drag);
     setRadio("plotCur", s.cursor);
     view = s.view ? { t0: s.view.t0, t1: s.view.t1 } : null;
@@ -866,6 +868,11 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
       for (const e of list) if (!have.has(e.rk)) addSignal(e, panels.find((p) => p.sigs.some((s) => !s.states && !e.sig.states && axisKey(s.unit) === axisKey(e.sig.unit)))?.id ?? null);
     },
     showRange(t0, t1) { view = { t0, t1 }; userView = true; draw(); return allSigs().length > 0; },
+    timesChanged() {
+      const had = allSigs().length > 0 && (userView || cursors.a !== undefined || cursors.b !== undefined);
+      userView = false; view = null; cursors = {};
+      return had;
+    },
     setTraceMark(m) {
       if (m?.fileId === traceMark?.fileId && m?.ft === traceMark?.ft) return;
       traceMark = m;

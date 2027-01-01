@@ -6,6 +6,13 @@ codes and bus problems, and work out calculated signals with formulas. Large log
 
 ## Status and next (1 Jan 2027)
 
+- **Three problems from the review fixed, live (1 Jan 2027, version 0.11.0, on the owner's OK):** (1) "Start every
+  file at zero" (`farApart` in `align.ts`, `ui-align.ts`; worker message `ownZero`; saved in the configuration file),
+  offered under the tabs when logs were recorded far apart and always under "Line up files"; (2) the trace is one
+  ARIA grid: `#grid` takes the keyboard focus, rows and cells sit directly in it, a sub-row is one cell over all
+  columns; axe reports nothing on any tab checked; (3) on a phone, Find, the step buttons and Go to are behind "Find, go to"
+  (`#findToggle`). Also fixed: "One row per identifier" kept its old rows when no row matched the filters.
+  Not tried: a real screen reader, Safari, Firefox, a real phone.
 - **Experience review applied, live (1 Jan 2027, on the owner's OK for all seven):** the seven
   suggestions of the review against ISO 9241-110, Shneiderman, Nielsen Norman Group and MIT lecture notes. (1) the
   page heading folds to a strip once a log is open (`can-ready`, `can-head` in `main.ts` and `style.css`); (2) an
@@ -14,9 +21,7 @@ codes and bus problems, and work out calculated signals with formulas. Large log
   frame's signals beside the trace with Plot buttons (`ui-inspect.ts`); (5) times as links with a way back
   (`toast.ts`, `jumpTo` in `main.ts`); (6) Undo for files, databases and plotted signals; (7) a made-up example
   (`example.ts`).
-  **Found and not done:** logs recorded far apart share one time line with unreadable times (offer "start every file
-  at zero"); the trace grid's roles and the names of the plot's signal buttons fail an automated accessibility check;
-  the trace's controls fill most of a phone screen; Diagnostics and Set-up are long pages.
+  **Found and not done:** Diagnostics and Set-up are long pages. The other three are done in 0.11.0 (above).
 - **Phase 9, large and several files, live (23 Dec 2026, on the owner's OK):** byte-level readers for text
   logs (`fast-scan.ts` and fast paths in `fmt-asc.ts`, `fmt-candump.ts`, `fmt-trc.ts`; each `read*Slow` stays as the
   reference in tests); frames packed to about 6 bytes plus data; data bytes let go when the budget is full and read

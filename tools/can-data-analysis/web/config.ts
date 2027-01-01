@@ -32,6 +32,8 @@ export const TAB_NAMES: TabName[] = ["setup", "overview", "trace", "plots", "dia
 export interface SetupState {
   /** Memory budget in MB as typed. */
   budget: string;
+  /** "Start every file at zero" is chosen (files from before version 0.11.0 do not hold it: off). */
+  ownZero: boolean;
   /** Sections and folded parts that are open. */
   open: { files: boolean; databases: boolean; channels: boolean; memory: boolean };
   /** Log files (indices into the file list) folded to their heading. */
@@ -173,7 +175,7 @@ export function refMap(fileIds: (number | null)[], names: string[] = []): RefMap
 // ---------------------------------------------------------------- defaults
 
 export function defaultSetup(): SetupState {
-  return { budget: String(DEFAULT_BUDGET / (1024 * 1024)), open: { files: true, databases: true, channels: false, memory: false }, foldedFiles: [], foldedDbs: [], dbcUtf8: [] };
+  return { budget: String(DEFAULT_BUDGET / (1024 * 1024)), ownZero: false, open: { files: true, databases: true, channels: false, memory: false }, foldedFiles: [], foldedDbs: [], dbcUtf8: [] };
 }
 export function defaultOverview(): OverviewState { return { sort: "id", all: false, range: null }; }
 export function defaultTrace(): TraceState {
@@ -269,7 +271,7 @@ function readStyle(x: unknown): SignalStyle | null {
 function readSetup(src: unknown, nFiles: number, nDbs: number, errors: string[]): SetupState {
   const out = defaultSetup();
   if (!isObj(src)) { errors.push("Set-up settings are not usable and were left out."); return out; }
-  fields("Set-up", src, out, { budget: isText }, errors);
+  fields("Set-up", src, out, { budget: isText, ...("ownZero" in src ? { ownZero: isBool } : {}) }, errors);
   out.open = readOpen("Set-up", src.open, out.open, errors);
   out.foldedFiles = readIndices("Set-up, folded files", src.foldedFiles, nFiles, errors);
   out.foldedDbs = readIndices("Set-up, folded databases", src.foldedDbs, nDbs, errors);

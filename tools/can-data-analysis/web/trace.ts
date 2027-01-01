@@ -299,11 +299,12 @@ export interface ViewOpts { j1939?: (slot: number, ch: number) => boolean; hideT
 
 /**
  * Shifts that merge files onto one time line. When every file states a calendar start time, files are placed by it
- * (the earliest start is time zero); otherwise each file's own time zero is used. `offsets` (ns, one per file, from
+ * (the earliest start is time zero); otherwise, or when the visitor chose it (`ownZero`), each file's own time zero is
+ * used. `offsets` (ns, one per file, from
  * the user; zero for now) is added on top. Returns the shifts and which rule was used.
  */
-export function mergeShifts(starts: (number | null)[], offsets?: number[]): { shifts: number[]; byStart: boolean } {
-  const byStart = starts.length > 0 && starts.every((s) => s !== null);
+export function mergeShifts(starts: (number | null)[], offsets?: number[], ownZero = false): { shifts: number[]; byStart: boolean } {
+  const byStart = !ownZero && starts.length > 0 && starts.every((s) => s !== null);
   const base = byStart ? Math.min(...(starts as number[])) : 0;
   const shifts = starts.map((s, f) => (byStart ? ((s as number) - base) * 1e6 : 0) + (offsets?.[f] ?? 0));
   return { shifts, byStart };

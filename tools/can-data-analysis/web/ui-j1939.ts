@@ -75,10 +75,10 @@ export function sessDetail(s: SessOut, msg: string | null, clash: boolean): stri
 }
 
 function dtcLine(d: Dtc): string {
-  const g = (html: string, cls = "") => `<span role="gridcell"${cls ? ` class="${cls}"` : ""}>${html}</span>`;
+  const g = (html: string, cls = "") => `<span${cls ? ` class="${cls}"` : ""}>${html}</span>`;
   const na = d.raw === "FF FF FF FF" ? "NA" : `NA <span class="small">(CM = 1)</span>`;
   return g(d.spn === null ? na : String(d.spn), "s-name") + g(d.fmi === null ? "NA" : String(d.fmi), "num") + g(String(d.cm), "num") + g(d.oc === null ? "NA" : String(d.oc), "num") +
-    g(`<span class="mono">${d.raw}</span>`) + `<span role="gridcell" class="s-note" title="${esc(d.note ?? "")}">${esc(d.note ?? "")}</span>`;
+    g(`<span class="mono">${d.raw}</span>`) + `<span class="s-note" title="${esc(d.note ?? "")}">${esc(d.note ?? "")}</span>`;
 }
 
 /** Sub-rows for the J1939 meaning of a frame or a reassembled message. */
@@ -91,7 +91,7 @@ export function jLines(j: J1939Out, subAll: (html: string) => string): string[] 
     out.push(subAll(`<strong>${name}</strong>${l ? `. Lamp status, raw 2-bit values as sent: malfunction indicator ${l.mil}, red stop ${l.rsl}, amber warning ${l.awl}, protect ${l.pl}; flash: malfunction indicator ${l.milFlash}, red stop ${l.rslFlash}, amber warning ${l.awlFlash}, protect ${l.plFlash}.` : "."}`));
     if (res.note) out.push(subAll(esc(res.note.charAt(0).toUpperCase() + res.note.slice(1)) + "."));
     if (res.dtcs.length) {
-      out.push(`<span role="columnheader" class="s-h">SPN</span><span role="columnheader" class="s-h num">FMI</span><span role="columnheader" class="s-h num">CM</span><span role="columnheader" class="s-h num">OC</span><span role="columnheader" class="s-h">Bytes as sent</span><span role="columnheader" class="s-h">Note</span>`);
+      out.push(`<span class="s-h">SPN</span><span class="s-h num">FMI</span><span class="s-h num">CM</span><span class="s-h num">OC</span><span class="s-h">Bytes as sent</span><span class="s-h">Note</span>`);
       for (const d of res.dtcs) out.push(dtcLine(d));
       if (res.dtcs.some((d) => d.cm === 1 && d.raw !== "FF FF FF FF")) out.push(subAll(`<span class="small">CM = 1: the fault code uses one of the older SPN layouts, which the message does not say; the SPN is not shown rather than guessed, and neither are the FMI and occurrence count, whose places under CM = 1 no source read gives. NA = not available, not zero.</span>`));
     }

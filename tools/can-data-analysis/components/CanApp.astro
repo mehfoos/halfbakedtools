@@ -52,6 +52,8 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
 <div class="busybar can-wide sans small" id="busy" role="status" hidden><span id="busyText"></span> <button type="button" class="small" id="busyCancel">Cancel</button></div>
 <div class="notice bad busybar can-wide sans small" id="failNote" role="alert" hidden><span id="failText"></span> <button type="button" class="small" id="failClose">Close</button></div>
 
+<div class="apartnote can-wide sans small" id="apartNote" role="status" hidden></div>
+
 <section class="panel can-wide" id="setupPanel" role="tabpanel" aria-labelledby="tab-setup">
   <div class="setupgrid">
 <section class="panel" id="filesPanel" aria-labelledby="filesH">
@@ -67,8 +69,9 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   <details id="alignBox" hidden>
     <summary>Line up files <span class="summary-note" id="alignNote"></span></summary>
     <div class="details-body sans small">
-      <div class="tablewrap" id="alignTable"></div>
+      <div class="tablewrap" id="alignTable" role="region" aria-label="Where each file stands on the shared time line" tabindex="0"></div>
       <p><strong>On an event both files recorded:</strong> in the Trace tab, select its row in one file and press "Line up another file with this row…" under the trace; then select the same event in the other file and press "Same moment as the reference". The second file's offset is worked out from the two times. Clocks that run at different speeds still drift apart away from that event.</p>
+      <p id="alignZeroRow" hidden><button type="button" id="alignZero">Start every file at zero</button> <span id="alignZeroNote"></span></p>
       <p><button type="button" id="alignChain">Place files one after another</button> <span id="alignChainNote"></span></p>
       <p><button type="button" id="alignClear">Set every offset to 0</button></p>
     </div>
@@ -157,6 +160,7 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
       <label><input type="radio" name="mode" value="chrono" checked /><span>In time order</span></label>
       <label><input type="radio" name="mode" value="fixed" /><span>One row per identifier</span></label>
     </div>
+    <button type="button" class="tb" id="findToggle" aria-expanded="false" aria-controls="findBar"><Fragment set:html={I("find")} /><span>Find, go to</span></button>
     <label class="grp">Time <select id="timeMode">
       <option value="start">From start of recording (s)</option>
       <option value="abs">Date and time</option>
@@ -189,7 +193,7 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
       <p>The selected row (or the position) is marked on the plots as a dotted line labelled T. On the plots, "Show in trace" goes to the last row at or before cursor A.</p>
     </div>
   </div>
-  <div class="tbar findbar" role="toolbar" aria-label="Find, step and go to">
+  <div class="tbar findbar" id="findBar" role="toolbar" aria-label="Find, step and go to">
     <div class="grp" role="search" aria-label="Find in the trace">
       <label for="findText">Find</label>
       <span class="joined">
@@ -326,11 +330,11 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   <p class="small muted sans" id="legend" hidden>Underlined bytes changed since that identifier's previous frame. Point at a column heading, or open the help (?), for what each column shows.</p>
   <div class="tracebox">
   <div class="gwrap">
-    <div class="grid chrono" id="grid" role="grid" aria-label="Trace" aria-rowcount="0">
-      <div class="ghead" role="row" id="ghead"></div>
-      <div class="gbody" id="gbody" tabindex="0" aria-label="Trace rows: arrow keys move the selection">
-        <div class="spacer" id="spacer"></div>
-        <div class="rows" id="rows" role="rowgroup"></div>
+    <div class="grid chrono" id="grid" role="grid" tabindex="0" aria-label="Trace: arrow keys move the selection" aria-readonly="true" aria-rowcount="0">
+      <div role="rowgroup"><div class="ghead" role="row" aria-rowindex="1" id="ghead"></div></div>
+      <div class="gbody" id="gbody" role="rowgroup" tabindex="-1">
+        <div class="spacer" id="spacer" role="none"></div>
+        <div class="rows" id="rows" role="none"></div>
       </div>
     </div>
   </div>

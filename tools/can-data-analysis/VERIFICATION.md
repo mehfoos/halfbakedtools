@@ -1395,3 +1395,22 @@ Not tested: Firefox, Safari, Edge, real phones, real recordings of this size, BL
   still fail, as before this change.
 
 Not tested: Firefox, Safari, Edge, real phones, screen readers, real recordings. No independent check of this change.
+
+## Logs far apart, trace roles, phone controls (1 Jan 2027, version 0.11.0)
+
+- **Unit tests:** `align.test.ts`: when the offer is made (a two-day pause, the one-minute and ten-times limits on both sides,
+  overlapping files counted once, offsets, a file without a start time); places and lining up with every file at zero, by
+  the trace's own merge rule. `config.test.ts`: the setting saved and read back; a file without it loads with no complaint.
+- **On screen** (Playwright, Chromium, 1440 x 900 and iPhone 13 size): four made-up logs, one dated a year before the others:
+  the offer, both choices, the plot axis (0 to 31,544,713 s before, 0 to 10 s after), the trace's order, "Clock as recorded"
+  switched off, a merged conversion, the setting saved and loaded again. No page errors, no sideways overflow.
+- **Automated accessibility check** (axe-core, WCAG 2 A and AA, 2.1, 2.2 and best-practice rules, and the label-in-name rule; "region" left
+  out): nothing on the trace (time order, a row expanded, one row per identifier, no matching rows), Plots and Set-up, at
+  both sizes. Before: three rules failed on the trace. In Chromium's accessibility tree, every row of the grid holds only
+  cells.
+- **Phone:** with the example drive open, the first trace row starts 371 px down the page (before: 549 px) on a 664 px
+  window; the tab bar ends at 136 px.
+- **Found on the way and fixed:** in "One row per identifier", a filter that matched nothing left the old rows on screen and
+  stopped the script (seen in version 0.10.0 too).
+
+Not tested: a real screen reader, Firefox, Safari, Edge, real phones, real recordings. No independent check of this change.

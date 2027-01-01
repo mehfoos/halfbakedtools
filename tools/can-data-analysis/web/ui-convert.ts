@@ -18,6 +18,8 @@ export interface ConvertUi {
   shown(): void;
   hidden(): void;
   dataChanged(): void;
+  /** The time line was laid out anew: empties the time range, which names times on the old one. True if there was one. */
+  clearTimes(): boolean;
   /** Everything set in the tab, for the configuration file (config.ts). */
   getState(map: RefMap): ConvertState;
   /** Puts saved settings back; files and signals not open now are passed to `report`. */
@@ -368,6 +370,11 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
   return {
     getState,
     setState,
+    clearTimes() {
+      const had = val("cvFrom") !== "" || val("cvTo") !== "";
+      if (had) { setVal("cvFrom", ""); setVal("cvTo", ""); $("cvTo").dispatchEvent(new Event("change", { bubbles: true })); }
+      return had;
+    },
     onMessage(m) {
       if (m.type === "progress") {
         if (m.job === cvJob) { const pr = $("cvProg") as HTMLProgressElement; pr.max = Math.max(1, m.total); pr.value = m.done; }

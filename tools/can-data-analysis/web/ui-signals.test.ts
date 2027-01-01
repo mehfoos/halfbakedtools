@@ -15,7 +15,7 @@ test("signal search: matches signal, message, identifier (with or without 0x), s
       msg({ key: "b", msgName: "CCVS1", id: null, sa: 0x17, signals: [{ name: "WheelSpeed", unit: "km/h", bits: 16, states: false, mux: false, spn: 84 }] }),
     ],
     waiting: 0,
-  }, { zeroMs: null, utc: false, byStart: false, files: [] });
+  }, { zeroMs: null, utc: false, byStart: false, ownZero: false, files: [] });
   const names = (q: string) => search(q).map((e) => e.sig.name);
   assert.deepEqual(names("engine speed"), ["EngSpeed"]);
   assert.deepEqual(names("eec1"), ["EngSpeed"]);

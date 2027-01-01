@@ -14,7 +14,7 @@ const ref = (file: number, signal: string, ch = 1): SavedRef => ({ file, ch, pid
 /** A settings block in which every field differs from its default. */
 function fullSettings(): Settings {
   return {
-    setup: { budget: "512", open: { files: false, databases: false, channels: true, memory: true }, foldedFiles: [1], foldedDbs: [0], dbcUtf8: [0] },
+    setup: { budget: "512", ownZero: true, open: { files: false, databases: false, channels: true, memory: true }, foldedFiles: [1], foldedDbs: [0], dbcUtf8: [0] },
     overview: { sort: "changes", all: true, range: { file: 1, t0: 1.5e9, t1: 2.5e9 } },
     trace: {
       tab: "plots", beside: true, split: 0.62, open: { filters: true, claims: true },
@@ -174,4 +174,13 @@ test("file numbers: the page's numbers to the configuration's indices and back; 
   assert.equal(m.name(5), "file 6");
   assert.equal(refWords({ ...pageRef, file: 0 }, () => "drive.asc"), "S (channel 1 of drive.asc, pt.dbc)");
   assert.equal(refWords({ ...calc, file: -1 }, () => ""), "P (calculated)");
+});
+
+test("a configuration from before \"Start every file at zero\" loads with it off and without a complaint", () => {
+  const errors: string[] = [], old = { ...defaultSetup() } as Record<string, unknown>;
+  delete old.ownZero;
+  assert.deepEqual(readSettings({ setup: old }, 0, 0, errors).setup, defaultSetup());
+  assert.deepEqual(errors, []);
+  assert.equal(readSettings({ setup: { ...old, ownZero: "yes" } }, 0, 0, errors).setup!.ownZero, false);
+  assert.equal(errors.length, 1);
 });

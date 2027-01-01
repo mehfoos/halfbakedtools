@@ -58,7 +58,7 @@ export interface ConvertResult {
 }
 
 /** The start time of the output and how time zero was chosen. */
-export function outputStart(files: { name: string; info: FileInfo | null }[], byStart: boolean): { start: FileInfo["start"]; zero: string } {
+export function outputStart(files: { name: string; info: FileInfo | null }[], byStart: boolean, ownZero = false): { start: FileInfo["start"]; zero: string } {
   if (files.length === 1) {
     const st = files[0].info?.start ?? null;
     return { start: st, zero: st ? `time zero of ${files[0].name} (${st.text})` : `time zero of ${files[0].name}; the file gives no start time` };
@@ -68,6 +68,7 @@ export function outputStart(files: { name: string; info: FileInfo | null }[], by
     for (const f of files) if ((f.info!.start!.ms as number) < (best.info!.start!.ms as number)) best = f;
     return { start: best.info!.start, zero: `the earliest start time of the files (${best.name}: ${best.info!.start!.text}); the others are placed by their own start times` };
   }
+  if (ownZero) return { start: null, zero: "each file's own time zero (plus any offset typed), because \"Start every file at zero\" was chosen; the output has no start time" };
   return { start: null, zero: "not every file gives a start time, so each file's times count from its own time zero (plus any offset typed); the output has no start time" };
 }
 
