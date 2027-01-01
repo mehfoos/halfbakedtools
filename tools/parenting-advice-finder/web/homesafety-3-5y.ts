@@ -30,15 +30,15 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety", "nhs-safety-in-the-sun"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety", "nhs-safety-in-the-sun", "nhs-child-accident"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-child-proof-home", "hse-poison-risks", "hse-preventing-falls", "hse-chemicals", "hse-water-home", "hse-water-outside", "hse-car-seats", "hse-my-child-2-5"] },
-  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-home-safety", "aap-forward-facing-seats", "aap-water-toddlers"] },
-  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-water-safety", "cps-preschooler-safety"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-indoor-safety", "rcn-home-safety", "rcn-burns-prevention", "rcn-water-safety", "rcn-car-seats", "rcn-family-meals-tips"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-home-safety", "aap-forward-facing-seats", "aap-water-toddlers", "aap-emergency-services", "aap-poison-prevention"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-water-safety", "cps-preschooler-safety", "cps-keep-child-safe"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-indoor-safety", "rcn-home-safety", "rcn-burns-prevention", "rcn-water-safety", "rcn-car-seats", "rcn-family-meals-tips", "rcn-household-poisons"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-sakerhet"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-child-safe-home"] },
-  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-3-5"] },
+  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-3-5", "kidshealth-poisoning"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -102,8 +102,8 @@ export const POINTS: Point[] = [
   {"id": "P3", "section": "poisons", "text": "Keep chemicals in their original containers, never in drink bottles.", "says": {"HSE": ["hse-poison-risks", "hse-chemicals", "hse-my-child-2-5"], "HNZ": ["healthnz-he7012"], "HPB": ["hpb-child-safe-home"]}, "safety": true, "range": {"HNZ": "no age given", "HPB": "no age given"}},
   {"id": "P4", "section": "poisons", "text": "Store laundry and dishwasher pods and tablets out of your child's reach and sight.", "says": {"NHS": ["nhs-baby-toddler-safety"], "HSE": ["hse-poison-risks", "hse-my-child-2-5"], "CPS": ["cps-preschooler-safety"], "1177": ["se-1177-sakerhet"]}, "safety": true, "detail": {"HSE": "Their bright colours attract children."}},
   {"id": "P5", "section": "poisons", "text": "Keep button batteries out of your child's reach.", "says": {"NHS": ["nhs-baby-toddler-safety"], "HSE": ["hse-poison-risks", "hse-my-child-2-5"], "AAP": ["aap-home-safety"]}, "safety": true, "range": {"AAP": "no age given"}, "detail": {"HSE": "Make sure battery covers on toys and other things are secure. A swallowed button battery can badly burn a child's insides.", "AAP": "Swallowed or breathed in, they can quickly cause life-threatening damage."}},
-  {"id": "P6", "section": "poisons", "text": "If you think your child has swallowed a button battery, go to an emergency department straight away.", "says": {"HSE": ["hse-poison-risks", "hse-my-child-2-5"], "CPS": ["cps-preschooler-safety"]}, "safety": true},
-  {"id": "P20", "section": "poisons", "text": "If you think your child has swallowed something poisonous, call your poisons centre straight away.", "says": {"HSE": ["hse-poison-risks", "hse-my-child-2-5"], "1177": ["se-1177-sakerhet"]}, "safety": true, "detail": {"HSE": "In Ireland, the Public Poisons Information Helpline is (01) 809 2166.", "1177": "In Sweden, if it's urgent, call 112 and ask for the Poisons Information Centre."}},
+  {"id": "P6", "section": "poisons", "text": "If you think your child has swallowed a button battery, or put one in their nose or ear, go to an emergency department straight away.", "says": {"NHS": ["nhs-child-accident"], "HSE": ["hse-poison-risks", "hse-my-child-2-5"], "AAP": ["aap-poison-prevention"], "CPS": ["cps-preschooler-safety", "cps-keep-child-safe"], "KH": ["kidshealth-poisoning"]}, "safety": true, "range": {"NHS": "no age given", "AAP": "no age given", "KH": "no age given"}, "detail": {"NHS": "If they've swallowed one, you can also call 999."}, "note": "In Australia, Raising Children Network says that if your child swallows one, call the Poisons Information Centre on 131 126 for advice, or go to an emergency department if you can't make the call."},
+  {"id": "P20", "section": "poisons", "text": "If you think your child has swallowed something poisonous, call your poisons centre straight away.", "says": {"HSE": ["hse-poison-risks", "hse-my-child-2-5"], "AAP": ["aap-emergency-services"], "RCN": ["rcn-household-poisons"], "1177": ["se-1177-sakerhet"], "KH": ["kidshealth-poisoning"]}, "safety": true, "range": {"AAP": "no age given", "KH": "no age given"}, "detail": {"HSE": "In Ireland, the Public Poisons Information Helpline is (01) 809 2166, open 8am to 10pm. At other times contact a GP or hospital, or call 112 or 999 in an emergency.", "AAP": "In the US, 1-800-222-1222, even if your child has no symptoms.", "RCN": "In Australia, 131 126. Don't wait for symptoms.", "1177": "In Sweden, if it's urgent, call 112 and ask for the Poisons Information Centre.", "KH": "In New Zealand, 0800 764 766, open 24 hours a day."}, "note": "In the UK, the NHS says to call 999 if your child has swallowed a poison or too much medicine. In Canada, the number for poison centres is 1-844-764-7669, says the Canadian Paediatric Society."},
   {"id": "P7", "section": "poisons", "text": "Keep alcohol locked away: even a small amount can harm a young child.", "says": {"HSE": ["hse-poison-risks"], "AAP": ["aap-home-safety"]}, "safety": true, "range": {"HSE": "no age given", "AAP": "no age given"}, "detail": {"AAP": "Empty unfinished drinks straight away."}},
   {"id": "P8", "section": "poisons", "text": "Keep vapes, refills and other nicotine products out of your child's reach and sight.", "says": {"HSE": ["hse-poison-risks", "hse-my-child-2-5"], "AAP": ["aap-home-safety"]}, "safety": true, "range": {"AAP": "no age given"}},
   {"id": "P9", "section": "poisons", "text": "Check for poisonous plants in your home and garden: remove them or keep them out of reach.", "says": {"NHS": ["nhs-baby-toddler-safety"], "HSE": ["hse-poison-risks", "hse-my-child-2-5"], "AAP": ["aap-home-safety"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"AAP": "no age given", "HNZ": "no age given"}, "detail": {"AAP": "You may want to go without house plants for a while, or at least keep them out of reach."}},
@@ -245,8 +245,8 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "P3": {"HSE": [[24, 60], null], "HNZ": [null], "HPB": [null]},
   "P4": {"NHS": [[0, 60]], "HSE": [[24, 60], null], "CPS": [[36, 60]], "1177": [[0, 72]]},
   "P5": {"NHS": [[0, 60]], "HSE": [[24, 60], null], "AAP": [null]},
-  "P6": {"HSE": [[24, 60], null], "CPS": [[36, 60]]},
-  "P20": {"HSE": [[24, 60], null], "1177": [[0, 72]]},
+  "P6": {"NHS": [null], "HSE": [[24, 60], null], "AAP": [null], "CPS": [[36, 60], null], "KH": [null]},
+  "P20": {"HSE": [[24, 60], null], "AAP": [null], "RCN": [[0, 144]], "1177": [[0, 72]], "KH": [null]},
   "P7": {"HSE": [null], "AAP": [null]},
   "P8": {"HSE": [[24, 60], null], "AAP": [null]},
   "P9": {"NHS": [[0, 60]], "HSE": [[24, 60], null], "AAP": [null], "HNZ": [null]},
