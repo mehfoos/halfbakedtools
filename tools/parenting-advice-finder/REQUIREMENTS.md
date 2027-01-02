@@ -34,7 +34,7 @@ are requirements too. They aren't repeated here.
 - **PAR-204** In a wide age band, bodies shall count together only if the ages they write for overlap. A point that
   holds for part of the band shall start with that age. ✓
 - **PAR-205** Figures that differ between bodies shall be shown body by body, never as one figure.
-- **PAR-206** Bodies shall be shown by name or country, not initials or codes. ✓ (birth to 3 years)
+- **PAR-206** Bodies shall be shown by name or country, not initials or codes. ✓
 - **PAR-207** A body whose pages this site translated shall be marked.
 - **PAR-208** A page with no date, or older than 10 years, shall be flagged.
 

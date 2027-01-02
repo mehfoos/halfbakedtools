@@ -6655,6 +6655,28 @@
       ]
     },
     {
+      "id": "kidshealth-sleep-1-3",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Normal Sleep - Toddlers 1 To 3 Years",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 4 Apr. 2023.",
+      "url": "https://www.kidshealth.org.nz/normal-sleep-toddlers-1-to-3-years",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years",
+      "accessed": "2027-01-02",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_normal-sleep-toddlers-1-3.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "rcn-toddler-sleep",
       "pre": "Raising Children Network,",
       "title": "Toddler sleep guide: schedules, routines, problems and FAQs",
@@ -6695,28 +6717,6 @@
         {
           "file": "aep_sueno-entre-2-5-anos.html",
           "sha256": "8525fed666f269979221c240e463ccf47eec0d37da74e3e8488ef894fba7234f"
-        }
-      ]
-    },
-    {
-      "id": "kidshealth-sleep-1-3",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "Normal Sleep - Toddlers 1 To 3 Years",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 4 Apr. 2023.",
-      "url": "https://www.kidshealth.org.nz/normal-sleep-toddlers-1-to-3-years",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years",
-      "accessed": "2027-01-02",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "kidshealth_normal-sleep-toddlers-1-3.html",
-          "pending": true
         }
       ]
     },
@@ -8040,28 +8040,6 @@
       ]
     },
     {
-      "id": "aep-pesadillas",
-      "pre": "Asociación Española de Pediatría,",
-      "title": "Pesadillas y terrores nocturnos",
-      "style": "quoted",
-      "post": "En Familia (Spain). No date shown. In Spanish.",
-      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pesadillas-terrores-nocturnos",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years; 3-5 years: sleep; 5-12 years: sleep",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "aep_pesadillas-terrores-nocturnos.html",
-          "sha256": "d4323519bc2d96b32184f7f9f76ff4425d8d0bb68f430450798720b2acd3ba87"
-        }
-      ]
-    },
-    {
       "id": "nhs-night-terrors",
       "pre": "NHS,",
       "title": "Night terrors and nightmares",
@@ -8080,6 +8058,28 @@
         {
           "file": "nhs_night-terrors-and-nightmares.html",
           "sha256": "c25d0a575dccd629fd002f944e3bba8b435fc406c262e53aa0f8df4e0b095cf2"
+        }
+      ]
+    },
+    {
+      "id": "aep-pesadillas",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Pesadillas y terrores nocturnos",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pesadillas-terrores-nocturnos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years; 3-5 years: sleep; 5-12 years: sleep",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_pesadillas-terrores-nocturnos.html",
+          "sha256": "d4323519bc2d96b32184f7f9f76ff4425d8d0bb68f430450798720b2acd3ba87"
         }
       ]
     },
