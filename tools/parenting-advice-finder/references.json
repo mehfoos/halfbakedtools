@@ -811,7 +811,7 @@
       "post": "Geneva, Switzerland: WHO, 2 Apr. 2019. ISBN 978-92-4-155053-6.",
       "url": "https://www.who.int/publications/i/item/9789241550536",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months; 3-5 years: sleep and play, talking and screens",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months; 3-5 years: sleep and play, talking and screens; 1-3 years: sleep and play, talking and screens",
       "accessed": "2026-11-29",
       "archive": [],
       "webArchive": {
@@ -5599,6 +5599,28 @@
       ]
     },
     {
+      "id": "kidshealth-tantrums",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Tantrums In Children",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 20 Dec. 2023.",
+      "url": "https://www.kidshealth.org.nz/tantrums-in-children",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on behaviour and emotions, 3-5 years; 1-3 years: behaviour and emotions",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_tantrums-in-children.html",
+          "sha256": "44ff0c3d5f73854effdf9b08036d7a505816d383a0741eb5cb70d818770aa5df"
+        }
+      ]
+    },
+    {
       "id": "hse-behaviour-problems",
       "pre": "Health Service Executive (HSE),",
       "title": "Dealing with child behaviour problems",
@@ -6435,6 +6457,28 @@
       ]
     },
     {
+      "id": "kidshealth-fussy-eating",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Fussy Eating In Children",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 5 Jun. 2023.",
+      "url": "https://www.kidshealth.org.nz/eating-disorders/fussy-eating-in-children",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years; 5-12 years: eating and mealtimes; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_fussy-eating-in-children.html",
+          "sha256": "2917c24c173045923567e4f8b5f921a09d26e346d393b40d46554a930a74b90b"
+        }
+      ]
+    },
+    {
       "id": "spf-alimentation-1-2",
       "pre": "Santé publique France,",
       "title": "L'alimentation de 1 à 2 ans",
@@ -6677,6 +6721,28 @@
       ]
     },
     {
+      "id": "nhs-sleep-young-children",
+      "pre": "NHS,",
+      "title": "Sleep and young children",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 31 Mar. 2023 (next review due 31 Mar. 2026).",
+      "url": "https://www.nhs.uk/baby/health/sleep-and-young-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years; 3-5 years: sleep",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_sleep-and-young-children.html",
+          "sha256": "5cb46cb805de7e3351b6df19703c89680b939b0ccf18e55c789cf06e37716db8"
+        }
+      ]
+    },
+    {
       "id": "aep-sueno-desde-ano",
       "pre": "Asociación Española de Pediatría,",
       "title": "Sueño en los niños a partir del año",
@@ -6738,28 +6804,6 @@
         {
           "file": "rcn_weaning-older-children.html",
           "sha256": "b65f693f9b8c7ea153e915b28201f5ccb9893febd26b7b8d3765cc7a1aa537e2"
-        }
-      ]
-    },
-    {
-      "id": "nhs-sleep-young-children",
-      "pre": "NHS,",
-      "title": "Sleep and young children",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 31 Mar. 2023 (next review due 31 Mar. 2026).",
-      "url": "https://www.nhs.uk/baby/health/sleep-and-young-children/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years; 3-5 years: sleep",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_sleep-and-young-children.html",
-          "sha256": "5cb46cb805de7e3351b6df19703c89680b939b0ccf18e55c789cf06e37716db8"
         }
       ]
     },
@@ -6962,6 +7006,50 @@
       ]
     },
     {
+      "id": "kidshealth-toilet-training",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Toilet Training",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 31 Jan. 2024.",
+      "url": "https://www.kidshealth.org.nz/toilet-training",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 1-3 years: toilet training",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_toilet-training.html",
+          "sha256": "2a4c45cb0ce0b23ca200513282751c7f197c141365677685df67e7f506fc4f51"
+        }
+      ]
+    },
+    {
+      "id": "nhs-bedwetting",
+      "pre": "NHS,",
+      "title": "Bedwetting in children",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 11 Nov. 2026.",
+      "url": "https://www.nhs.uk/symptoms/bedwetting/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 5-12 years: sleep; 1-3 years: toilet training",
+      "accessed": "2026-12-11",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_bedwetting-in-children.html",
+          "sha256": "ee82cdbcf47733f64a29bc72b341f482b4ea265d0c11a37735e4d9c3afdf3129"
+        }
+      ]
+    },
+    {
       "id": "hse-toilet-training-how",
       "pre": "Health Service Executive (HSE),",
       "title": "How to toilet train your child",
@@ -7024,6 +7112,28 @@
         {
           "file": "cps_toilet-learning.html",
           "sha256": "736d7f1d675f77f5be244d23b3101650b561ede5d0012836081e14abd1693ab8"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-bedwetting",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Bedwetting In Children",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 29 Oct. 2026.",
+      "url": "https://www.kidshealth.org.nz/bedwetting",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 5-12 years: sleep; 1-3 years: toilet training",
+      "accessed": "2026-12-11",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_bedwetting.html",
+          "sha256": "839643cb58210344ca6053371d7c1847b2249ea54bc69c6069a5d974b8d9abc6"
         }
       ]
     },
@@ -7145,7 +7255,7 @@
       "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
       "url": "https://www2.hse.ie/documents/317/HSE_My_Child_2_to_5_years_book_version_7_0_May_2024.pdf",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 3-5 years: teeth; 3-5 years: safety at home and in the car; also: advice for parents on sun safety and first aid; 1-3 years: safety at home and in the car",
+      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 3-5 years: teeth; 3-5 years: safety at home and in the car; also: advice for parents on sun safety and first aid; 1-3 years: safety at home and in the car; 1-3 years: eating and mealtimes",
       "accessed": "2026-12-11",
       "archive": [],
       "noPublicCopy": {
@@ -7310,6 +7420,28 @@
         {
           "file": "unicef_how-discipline-your-child.html",
           "sha256": "4b3ae911a8a320383a8a304d7c3ee562119683b7993757475a14c1f656803187"
+        }
+      ]
+    },
+    {
+      "id": "cps-self-esteem",
+      "pre": "Canadian Paediatric Society,",
+      "title": "How to foster your child’s self-esteem",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Sep. 2018.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/foster_self_esteem",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on behaviour and emotions and play, talking and screens, 3-5 years; 5-12 years: behaviour and feelings; 1-3 years: behaviour and emotions and play, talking and screens",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_foster-self-esteem.html",
+          "sha256": "fbb436b2678ee78c2db6fb8b30af76ed80d3b8fdf96e59a060e8177660a8c3ab"
         }
       ]
     },
@@ -7578,6 +7710,138 @@
       ]
     },
     {
+      "id": "nhs-baby-toddler-safety",
+      "pre": "NHS,",
+      "title": "Baby and toddler safety",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 19 Feb. 2026.",
+      "url": "https://www.nhs.uk/conditions/baby/first-aid-and-safety/safety/baby-and-toddler-safety/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes and safety at home and in the car, 3-5 years; 1-3 years: safety at home and in the car; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-and-toddler-safety.html",
+          "sha256": "5710b209e609a3247dc441158443ce4054585b2246a6cabeb4ebbbcb455f0e99"
+        }
+      ]
+    },
+    {
+      "id": "hse-food-choking",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Food choking risks for babies and children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 14 Oct. 2022.",
+      "url": "https://www2.hse.ie/babies-children/child-safety/choking-strangulation-suffocation/food-choking-risks/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 3-5 years: safety at home and in the car; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-31",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_food-choking-risks.html",
+          "sha256": "7c42a2fec9a28a79c21577f56e4e6f2c3dfb9003bcedcb717ed24b410a6232e5"
+        }
+      ]
+    },
+    {
+      "id": "hse-my-child-0-2",
+      "pre": "Health Service Executive (HSE),",
+      "title": "My Child: 0 to 2 Years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
+      "url": "https://www2.hse.ie/documents/316/HSE_My_Child_0_to_2_years_book_version_7_0_May_2024.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-31",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_my-child-0-to-2-years-2024.pdf",
+          "sha256": "0ea421a8f822f91e81b513f35e7bbde1ad27030fb4f69dffa17184919d64d591"
+        }
+      ]
+    },
+    {
+      "id": "rcn-choking-prevention",
+      "pre": "Raising Children Network,",
+      "title": "Choking hazards for children: size, prevention and safety",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 Dec. 2026.",
+      "url": "https://raisingchildren.net.au/toddlers/safety/choking-strangulation/choking-prevention",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 3-5 years: safety at home and in the car; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-31",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_choking-prevention.html",
+          "sha256": "60c470ea62b74adc18882e2c153e69cff2ff76cc5ff24b6a8747febfc12b2f13"
+        }
+      ]
+    },
+    {
+      "id": "aep-guia-lesiones-2016",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Guía para padres sobre prevención de lesiones no intencionadas en la edad infantil",
+      "style": "quoted",
+      "post": "En Familia (Spain). 2016 edition. In Spanish.",
+      "url": "https://static.aeped.es/guia_padres_prevencion_lesiones_no_intencionadas_d8de374eff.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 3-5 years: safety at home and in the car; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-31",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_guia-padres-prevencion-lesiones-2016.pdf",
+          "sha256": "3fb38719eda58a28b3feff0e8a173009cd68d52892f41dc4eb10244186be7dd5"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-sakerhet",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Säkerhet för barn",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 16 Sep. 2025. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/barnsakerhet/sakerhet-for-barn/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes and safety at home and in the car, 3-5 years; 5-12 years: safety; 1-3 years: safety at home and in the car; 1-3 years: eating and mealtimes",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_sakerhet-for-barn.html",
+          "sha256": "5449a37b93db8217e899d423bcbc5e9740f691a9e8251507b1e710d63da3e8e3"
+        }
+      ]
+    },
+    {
       "id": "aap-toddler-food",
       "pre": "American Academy of Pediatrics,",
       "title": "Toddler Food & Feeding",
@@ -7732,6 +7996,28 @@
       ]
     },
     {
+      "id": "hse-nightmares",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Children's nightmares and night terrors",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 27 Mar. 2026.",
+      "url": "https://www2.hse.ie/babies-children/sleep/childrens-nightmares-and-night-terrors/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 3-5 years; 5-12 years: sleep; 1-3 years: sleep",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_nightmares-and-night-terrors.html",
+          "sha256": "c4282e4407159352eb4a880332770bcfad63f2ebcddc361055cf1eb661925897"
+        }
+      ]
+    },
+    {
       "id": "aep-pesadillas",
       "pre": "Asociación Española de Pediatría,",
       "title": "Pesadillas y terrores nocturnos",
@@ -7750,6 +8036,28 @@
         {
           "file": "aep_pesadillas-terrores-nocturnos.html",
           "sha256": "d4323519bc2d96b32184f7f9f76ff4425d8d0bb68f430450798720b2acd3ba87"
+        }
+      ]
+    },
+    {
+      "id": "nhs-night-terrors",
+      "pre": "NHS,",
+      "title": "Night terrors and nightmares",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 24 Nov. 2025.",
+      "url": "https://www.nhs.uk/conditions/night-terrors/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 3-5 years; 5-12 years: sleep; 1-3 years: sleep",
+      "accessed": "2026-12-11",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_night-terrors-and-nightmares.html",
+          "sha256": "c25d0a575dccd629fd002f944e3bba8b435fc406c262e53aa0f8df4e0b095cf2"
         }
       ]
     },
@@ -7904,6 +8212,28 @@
         {
           "file": "aap_stages-of-toilet-training.html",
           "sha256": "b68caca4c14b8a14ad2791e5ff126d9ae376dc1cbdb10e0c84980b386f7c4331"
+        }
+      ]
+    },
+    {
+      "id": "cps-bedwetting",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Bedwetting",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Dec. 2022.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/bedwetting",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 5-12 years: sleep; 1-3 years: toilet training",
+      "accessed": "2026-12-11",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_bedwetting.html",
+          "sha256": "5cbeb0493d82572e6baa2b5eadffebdc8e2a7092c20e15099cb7318bb405ffb6"
         }
       ]
     },
@@ -8102,6 +8432,28 @@
         {
           "file": "nji_mediagebruik-van-babys-en-peuters.html",
           "sha256": "59dea99b1b26eff22e05dd492a4f14632ca9f740f7fbabbf1ce4613d8e9c5644"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-how-children-learn",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "How Children Learn",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 22 Dec. 2023.",
+      "url": "https://www.kidshealth.org.nz/learning-development",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, talking and screens, 3-5 years; 1-3 years: play, talking and screens",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_learning-development.html",
+          "sha256": "7b6d63ed32ea60f2189a84bcecb26b2f6eae40ed68fc22c34b6c650baa72b464"
         }
       ]
     },
@@ -8392,28 +8744,6 @@
       ]
     },
     {
-      "id": "hse-my-child-0-2",
-      "pre": "Health Service Executive (HSE),",
-      "title": "My Child: 0 to 2 Years",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
-      "url": "https://www2.hse.ie/documents/316/HSE_My_Child_0_to_2_years_book_version_7_0_May_2024.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years",
-      "accessed": "2026-12-31",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_my-child-0-to-2-years-2024.pdf",
-          "sha256": "0ea421a8f822f91e81b513f35e7bbde1ad27030fb4f69dffa17184919d64d591"
-        }
-      ]
-    },
-    {
       "id": "cps-keep-child-safe",
       "pre": "Canadian Paediatric Society,",
       "title": "Keep your young child safe around the house",
@@ -8458,28 +8788,6 @@
       ]
     },
     {
-      "id": "se-1177-sakerhet",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Säkerhet för barn",
-      "style": "quoted",
-      "post": "1177.se (Sweden). Updated 16 Sep. 2025. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/barnsakerhet/sakerhet-for-barn/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes and safety at home and in the car, 3-5 years; 5-12 years: safety; 1-3 years: safety at home and in the car",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "1177_sakerhet-for-barn.html",
-          "sha256": "5449a37b93db8217e899d423bcbc5e9740f691a9e8251507b1e710d63da3e8e3"
-        }
-      ]
-    },
-    {
       "id": "aap-home-safety",
       "pre": "American Academy of Pediatrics,",
       "title": "Home Safety: Tips for Families With Young Children",
@@ -8498,28 +8806,6 @@
         {
           "file": "aap_home-safety-heres-how.html",
           "sha256": "9d66b72dc2e75b64e51e1625d61512459730a6037274d7b7cb09adf8ab797183"
-        }
-      ]
-    },
-    {
-      "id": "rcn-choking-prevention",
-      "pre": "Raising Children Network,",
-      "title": "Choking hazards for children: size, prevention and safety",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 Dec. 2026.",
-      "url": "https://raisingchildren.net.au/toddlers/safety/choking-strangulation/choking-prevention",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 3-5 years: safety at home and in the car",
-      "accessed": "2026-12-31",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_choking-prevention.html",
-          "sha256": "60c470ea62b74adc18882e2c153e69cff2ff76cc5ff24b6a8747febfc12b2f13"
         }
       ]
     },
@@ -8608,50 +8894,6 @@
         {
           "file": "aep_intoxicaciones-por-medicamentos.html",
           "sha256": "93ec40cf6ae4993e6dd2c6fa48ba6af1eccc6940877c78b8deb95db0498d120b"
-        }
-      ]
-    },
-    {
-      "id": "aep-guia-lesiones-2016",
-      "pre": "Asociación Española de Pediatría,",
-      "title": "Guía para padres sobre prevención de lesiones no intencionadas en la edad infantil",
-      "style": "quoted",
-      "post": "En Familia (Spain). 2016 edition. In Spanish.",
-      "url": "https://static.aeped.es/guia_padres_prevencion_lesiones_no_intencionadas_d8de374eff.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 3-5 years: safety at home and in the car",
-      "accessed": "2026-12-31",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aep_guia-padres-prevencion-lesiones-2016.pdf",
-          "sha256": "3fb38719eda58a28b3feff0e8a173009cd68d52892f41dc4eb10244186be7dd5"
-        }
-      ]
-    },
-    {
-      "id": "nhs-baby-toddler-safety",
-      "pre": "NHS,",
-      "title": "Baby and toddler safety",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 19 Feb. 2026.",
-      "url": "https://www.nhs.uk/conditions/baby/first-aid-and-safety/safety/baby-and-toddler-safety/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes and safety at home and in the car, 3-5 years; 1-3 years: safety at home and in the car",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_baby-and-toddler-safety.html",
-          "sha256": "5710b209e609a3247dc441158443ce4054585b2246a6cabeb4ebbbcb455f0e99"
         }
       ]
     },
@@ -8916,28 +9158,6 @@
         {
           "file": "hse_non-food-choking-risks.html",
           "sha256": "d53235918f5b958e6de1c4b9895741267c1b89bb37f8511c2c7eab485f361200"
-        }
-      ]
-    },
-    {
-      "id": "hse-food-choking",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Food choking risks for babies and children",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 14 Oct. 2022.",
-      "url": "https://www2.hse.ie/babies-children/child-safety/choking-strangulation-suffocation/food-choking-risks/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety at home and in the car, 1-3 years; 3-5 years: safety at home and in the car",
-      "accessed": "2026-12-31",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_food-choking-risks.html",
-          "sha256": "7c42a2fec9a28a79c21577f56e4e6f2c3dfb9003bcedcb717ed24b410a6232e5"
         }
       ]
     },
@@ -9228,28 +9448,6 @@
       ]
     },
     {
-      "id": "kidshealth-tantrums",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "Tantrums In Children",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 20 Dec. 2023.",
-      "url": "https://www.kidshealth.org.nz/tantrums-in-children",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on behaviour and emotions, 3-5 years",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "kidshealth_tantrums-in-children.html",
-          "sha256": "44ff0c3d5f73854effdf9b08036d7a505816d383a0741eb5cb70d818770aa5df"
-        }
-      ]
-    },
-    {
       "id": "rcn-calm-down",
       "pre": "Raising Children Network,",
       "title": "Calming down for children: how to help (3-8 years)",
@@ -9400,28 +9598,6 @@
         {
           "file": "aap_picky-eater.html",
           "sha256": "6fb3a8fe77619273336d32b68c434608f9950d057d154902415844e5969e0c03"
-        }
-      ]
-    },
-    {
-      "id": "kidshealth-fussy-eating",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "Fussy Eating In Children",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 5 Jun. 2023.",
-      "url": "https://www.kidshealth.org.nz/eating-disorders/fussy-eating-in-children",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years; 5-12 years: eating and mealtimes",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "kidshealth_fussy-eating-in-children.html",
-          "sha256": "2917c24c173045923567e4f8b5f921a09d26e346d393b40d46554a930a74b90b"
         }
       ]
     },
@@ -9580,28 +9756,6 @@
       ]
     },
     {
-      "id": "kidshealth-toilet-training",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "Toilet Training",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 31 Jan. 2024.",
-      "url": "https://www.kidshealth.org.nz/toilet-training",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "kidshealth_toilet-training.html",
-          "sha256": "2a4c45cb0ce0b23ca200513282751c7f197c141365677685df67e7f506fc4f51"
-        }
-      ]
-    },
-    {
       "id": "aap-toilet-accidents",
       "pre": "American Academy of Pediatrics,",
       "title": "Are accidents normal or the sign of a problem in the toilet training process?",
@@ -9642,72 +9796,6 @@
         {
           "file": "aap_bedwetting.html",
           "sha256": "441e64f6ea426f876490aa647cb7805c1dd08f11a1fe87431961324bf1c93724"
-        }
-      ]
-    },
-    {
-      "id": "cps-bedwetting",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Bedwetting",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Dec. 2022.",
-      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/bedwetting",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 5-12 years: sleep",
-      "accessed": "2026-12-11",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_bedwetting.html",
-          "sha256": "5cbeb0493d82572e6baa2b5eadffebdc8e2a7092c20e15099cb7318bb405ffb6"
-        }
-      ]
-    },
-    {
-      "id": "kidshealth-bedwetting",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "Bedwetting In Children",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 29 Oct. 2026.",
-      "url": "https://www.kidshealth.org.nz/bedwetting",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 5-12 years: sleep",
-      "accessed": "2026-12-11",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "kidshealth_bedwetting.html",
-          "sha256": "839643cb58210344ca6053371d7c1847b2249ea54bc69c6069a5d974b8d9abc6"
-        }
-      ]
-    },
-    {
-      "id": "nhs-bedwetting",
-      "pre": "NHS,",
-      "title": "Bedwetting in children",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 11 Nov. 2026.",
-      "url": "https://www.nhs.uk/symptoms/bedwetting/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years; 5-12 years: sleep",
-      "accessed": "2026-12-11",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_bedwetting-in-children.html",
-          "sha256": "ee82cdbcf47733f64a29bc72b341f482b4ea265d0c11a37735e4d9c3afdf3129"
         }
       ]
     },
@@ -9818,28 +9906,6 @@
         {
           "file": "aap_brushing-up-on-oral-health.html",
           "sha256": "a8275e90dbfeb15d6855f6a3fa7b584245f4e031bb48d575ed1491c23b6ccabf"
-        }
-      ]
-    },
-    {
-      "id": "cps-self-esteem",
-      "pre": "Canadian Paediatric Society,",
-      "title": "How to foster your child’s self-esteem",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Sep. 2018.",
-      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/foster_self_esteem",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on behaviour and emotions and play, talking and screens, 3-5 years; 5-12 years: behaviour and feelings",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_foster-self-esteem.html",
-          "sha256": "fbb436b2678ee78c2db6fb8b30af76ed80d3b8fdf96e59a060e8177660a8c3ab"
         }
       ]
     },
@@ -10082,50 +10148,6 @@
         {
           "file": "kidshealth_adhd.html",
           "sha256": "73a87f4c5109401a7dc9dd590a27813ebf1ce5d70c8061d4b9d2394c8c3f78a3"
-        }
-      ]
-    },
-    {
-      "id": "nhs-night-terrors",
-      "pre": "NHS,",
-      "title": "Night terrors and nightmares",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 24 Nov. 2025.",
-      "url": "https://www.nhs.uk/conditions/night-terrors/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 3-5 years; 5-12 years: sleep",
-      "accessed": "2026-12-11",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_night-terrors-and-nightmares.html",
-          "sha256": "c25d0a575dccd629fd002f944e3bba8b435fc406c262e53aa0f8df4e0b095cf2"
-        }
-      ]
-    },
-    {
-      "id": "hse-nightmares",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Children's nightmares and night terrors",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 27 Mar. 2026.",
-      "url": "https://www2.hse.ie/babies-children/sleep/childrens-nightmares-and-night-terrors/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 3-5 years; 5-12 years: sleep",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_nightmares-and-night-terrors.html",
-          "sha256": "c4282e4407159352eb4a880332770bcfad63f2ebcddc361055cf1eb661925897"
         }
       ]
     },
@@ -10702,28 +10724,6 @@
         {
           "file": "sst_skaermbrug-i-fritiden.html",
           "sha256": "ff4e42cf6aedb494b7cf079a1c5484e669fa8c4a1c857495adea78b5924f39d1"
-        }
-      ]
-    },
-    {
-      "id": "kidshealth-how-children-learn",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "How Children Learn",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 22 Dec. 2023.",
-      "url": "https://www.kidshealth.org.nz/learning-development",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, talking and screens, 3-5 years",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site."
-      },
-      "ownerCopy": [
-        {
-          "file": "kidshealth_learning-development.html",
-          "sha256": "7b6d63ed32ea60f2189a84bcecb26b2f6eae40ed68fc22c34b6c650baa72b464"
         }
       ]
     },
