@@ -21,12 +21,12 @@ tools/<slug>/        one self-contained folder per tool; tools/_template/ is the
   pages/             the tool's pages, served at /tools/<slug>/…; one is methods.astro
   web/               browser code and its tests (*.test.ts)
   references.json    the tool's references, in citation order
-  README.md, DECISIONS.md, VERIFICATION.md
+  README.md, REQUIREMENTS.md, DECISIONS.md, VERIFICATION.md
   data/, pipeline/   published data, and the scripts that build it (optional)
 site/                the shared shell: layouts, components, tool registry, styles, home/about/privacy pages
 sources/             registry of the frozen public copies (files of the source-archive release)
 scripts/             site-wide scripts: data sync, owner's-copy savers, archive and link checks
-docs/                DECISIONS.md (site-wide decision log)
+docs/                REQUIREMENTS.md (shared by several tools) and DECISIONS.md (site-wide decision log)
 .github/workflows/   deploy, link check, per-tool jobs (<slug>-*.yml)
 ```
 

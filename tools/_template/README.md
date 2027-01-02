@@ -8,4 +8,5 @@ What the tool does, how it works, where its data comes from, and how to maintain
 - `pages/`: the tool's pages
 - `web/`: browser code and tests
 - `references.json`: references, in citation order
+- `REQUIREMENTS.md`: what the tool shall do
 - `VERIFICATION.md`: verification log

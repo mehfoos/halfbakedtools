@@ -22,8 +22,11 @@ for (const slug of folders) {
   // A tool in planning has no tool.json yet: it isn't on the site, and only its references are checked.
   const planned = !existsSync(join(dir, "tool.json"));
 
-  if (!planned) test(`${slug}: has README, DECISIONS and VERIFICATION files`, () => {
-    for (const f of ["README.md", "DECISIONS.md", "VERIFICATION.md"]) assert.ok(existsSync(join(dir, f)), `missing ${f}`);
+  if (!planned) test(`${slug}: has README, REQUIREMENTS, DECISIONS and VERIFICATION files`, () => {
+    for (const f of ["README.md", "REQUIREMENTS.md", "DECISIONS.md", "VERIFICATION.md"]) assert.ok(existsSync(join(dir, f)), `missing ${f}`);
+    const ids = [...readFileSync(join(dir, "REQUIREMENTS.md"), "utf8").matchAll(/^- \*\*([A-Z]+-\d+)\*\*/gm)].map((m) => m[1]);
+    assert.ok(ids.length, "REQUIREMENTS.md lists no requirement");
+    assert.equal(new Set(ids).size, ids.length, "REQUIREMENTS.md uses a number twice");
   });
 
   if (!planned) test(`${slug}: tool.json is complete and matches its pages`, () => {

@@ -72,6 +72,8 @@ Its value is that people can check the work, so it is honest about what it does 
 - Keep the tool's work status and next steps at the top of its `README.md` (not its status label, which is only in
   `tool.json`); record decisions with the reason in the
   tool's `DECISIONS.md` (site-wide ones in `docs/DECISIONS.md`) and checks in its `VERIFICATION.md`.
+- A commit that changes what a tool does also changes its `REQUIREMENTS.md` (what the tool shall do); requirements
+  shared by several tools go only in `docs/REQUIREMENTS.md`.
 
 ## Adding a tool
 
