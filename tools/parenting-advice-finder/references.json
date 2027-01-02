@@ -6699,6 +6699,28 @@
       ]
     },
     {
+      "id": "kidshealth-sleep-1-3",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Normal Sleep - Toddlers 1 To 3 Years",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 4 Apr. 2023.",
+      "url": "https://www.kidshealth.org.nz/normal-sleep-toddlers-1-to-3-years",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years",
+      "accessed": "2027-01-02",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_normal-sleep-toddlers-1-3.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "aep-siestas",
       "pre": "Asociación Española de Pediatría,",
       "title": "Siestas",

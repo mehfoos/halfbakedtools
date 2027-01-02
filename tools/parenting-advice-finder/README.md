@@ -20,8 +20,8 @@ First topic: crying, 0 to 3 months.
   Quotes and the script that applied them: `parenting/review-fixes-4-6/` in the project files. `web/behaviour-1-3y.ts`,
   `eating`, `sleep`, `toilet` and `play-1-3y.ts`, and notes in `web/*-3-5y.ts`, `*-5-12y.ts` and `*-13-17y.ts`, were edited
   by hand: port these before running a build script again. No separate session has checked the new ticks.
-  - **Open:** KidsHealth's page "Normal Sleep - Toddlers 1 to 3 Years" is not saved, so it isn't counted under sleep at
-    1 to 3 years. The American Academy of Pediatrics' 2026 policy (doi:10.1542/peds.2025-075320) needs a person to read it;
+  - **Open:** the owner's copy of KidsHealth's page "Normal Sleep - Toddlers 1 To 3 Years" is still to be saved through
+    Chrome (`pending` in `references.json`); its 11 ticks were read from the live page. The American Academy of Pediatrics' 2026 policy (doi:10.1542/peds.2025-075320) needs a person to read it;
     then settle the notes on play SC1, SC1b, SC2 and SC5 (1 to 3 years) and SC2 (3 to 5 years).
   - **Seen, not done:** pages counted at 3 to 5 years but not at 5 to 12 years, or the other way round, were not compared line
     by line (the review's list has 97 possible ticks; 9 labels might change).
