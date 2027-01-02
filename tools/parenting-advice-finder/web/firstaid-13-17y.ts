@@ -13,7 +13,7 @@ import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule }
 
 export type BodyCode =
   | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "AEP" | "1177"
-  | "HNZ" | "HPB" | "KH";
+  | "HPB" | "KH";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
@@ -25,7 +25,6 @@ export const BODIES: Body[] = [
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-choking-first-aid", "rcn-burns-first-aid", "rcn-cpr-children", "rcn-home-alone"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-botiquin", "aep-atragantamiento", "aep-quemaduras"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["1177-akuta-rad"] },
-  { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: [] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-child-safe-home", "hpb-first-aid-kit", "hpb-home-safety-hazards"] },
   { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-cpr-children", "kidshealth-burns", "kidshealth-poisoning", "kidshealth-sunburn"] },
 ];

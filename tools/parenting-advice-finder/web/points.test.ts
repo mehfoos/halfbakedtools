@@ -34,12 +34,24 @@ test("no page shows a body's code in a label, and an age comes first in a point"
   }
 });
 
-const BABY = ["0-3m", "3-6m", "6-12m", "1-3y"];
-test("birth to 3 years: notes, details and intros use each body's name, not its code or a short form", () => {
-  const short = /\b(HSE|AAP|CPS|RCN|NL|SST|AEP|NZFH|HPB|HNZ|TWN|UY|CFA|KH)\b|Germany's centre/;
-  for (const a of AGE_PAGES.filter((x) => BABY.includes(x.band.id))) for (const t of a.topics) {
-    for (const s of t.sections) assert.doesNotMatch(s.intro ?? "", short, `${a.band.id} ${t.id} section ${s.id}`);
-    for (const p of t.points) for (const x of [p.text, p.note ?? "", ...Object.values(p.detail ?? {})])
-      assert.doesNotMatch(x as string, short, `${a.band.id} ${t.id} ${p.id}`);
+test("notes, details, ranges and intros use each body's name, not its code or a short form", () => {
+  const short = /\b(HSE|AAP|CPS|RCN|NL|SST|AEP|NZFH|HPB|HNZ|TWN|UY|CFA|KH|NZ)\b|Germany's centre/;
+  // NJi is explained where it is used on the pages up to 3 years.
+  const older = ["3-5y", "5-12y", "13-17y"];
+  for (const a of AGE_PAGES) for (const t of a.topics) {
+    const check = (x: string, where: string) => {
+      assert.doesNotMatch(x, short, where);
+      if (older.includes(a.band.id)) assert.doesNotMatch(x, /\bNJi\b/, where);
+    };
+    for (const s of t.sections) check(s.intro ?? "", `${a.band.id} ${t.id} section ${s.id}`);
+    for (const p of t.points) for (const x of [p.text, p.note ?? "", ...Object.values(p.detail ?? {}), ...Object.values(p.range ?? {}), ...(p.differ ?? []).map((d) => d.text)])
+      check(x as string, `${a.band.id} ${t.id} ${p.id}`);
+  }
+});
+
+test("every body listed for a topic has a page in use: on a point, or in a link box", () => {
+  for (const a of AGE_PAGES) for (const t of a.topics) for (const b of t.bodies) {
+    assert.ok(b.refs.length > 0, `${a.band.id} ${t.id}: ${b.code} has no page`);
+    assert.ok(t.points.some((p) => b.code in p.says) || t.signposts.some((g) => b.code in g.says), `${a.band.id} ${t.id}: ${b.code} isn't used`);
   }
 });
