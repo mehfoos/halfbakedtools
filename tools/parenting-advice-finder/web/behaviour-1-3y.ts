@@ -50,7 +50,6 @@ export const BODIES: Body[] = [
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-positive-discipline", "cps-busy-toddler"] },
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-tantrums", "rcn-biting", "rcn-discipline", "rcn-time-in", "rcn-redirecting", "rcn-good-behaviour-tips", "rcn-smacking", "rcn-praise", "rcn-self-regulation", "rcn-sharing", "rcn-separation-anxiety"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-peuter-driftbuien", "nji-peuter-peuterpuberteit", "nji-peuter-regels-grenzen", "nji-peuter-emotionele-ontwikkeling", "nji-dreumes-emotionele-ontwikkeling", "nji-peuter-sociale-ontwikkeling", "nji-peuter-zelfsturing"] },
-  { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: [] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-rabietas-nino-pequeno", "aep-rabietas-comprender", "aep-comportamiento"] },
   { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-poser-des-limites"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-autonomiephase"] },
